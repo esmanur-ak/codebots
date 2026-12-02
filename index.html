@@ -102,18 +102,23 @@
         z-index: 1000;
       }
 
+      .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 1;
+        margin-left: clamp(16px, 5vw, 100px);
+        gap: 12px;
+      }
+
       .nav-links a {
         position: relative;
         color: #475569;
         text-decoration: none;
-        margin-right: 20px;
         font-weight: 600;
         padding-bottom: 4px;
+        white-space: nowrap;
         transition: color 0.2s;
-      }
-
-      .nav-links a:last-child {
-        margin-right: 0;
       }
 
       .nav-links a::after {
@@ -465,7 +470,6 @@
       <div
         class="nav-links"
         id="nav-links-container"
-        style="margin-left: auto"
       >
         <a href="#biz-kimiz">Biz Kimiz?</a>
         <a href="#kurslar">Kurslarımız</a>
