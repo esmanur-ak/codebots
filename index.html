@@ -514,10 +514,16 @@
 
       .grid-konteyner {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
         gap: 25px;
         max-width: 1200px;
         margin: 0 auto;
+      }
+
+      @media (max-width: 960px) {
+        .grid-konteyner {
+          grid-template-columns: 1fr;
+        }
       }
 
       .taslak-kutu {
@@ -556,76 +562,6 @@
 
       .taslak-kutu li {
         margin-bottom: 8px;
-      }
-
-      .atolye-kutu {
-        background: linear-gradient(135deg, #0f2557 0%, #0056b3 100%);
-        color: #ffffff;
-        border-left: none;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .atolye-kutu::after {
-        content: "";
-        position: absolute;
-        top: -45px;
-        right: -45px;
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(96, 165, 250, 0.25) 0%, rgba(96, 165, 250, 0) 70%);
-        pointer-events: none;
-      }
-
-      .atolye-kutu h2 {
-        color: #ffffff;
-        margin-bottom: 8px;
-      }
-
-      .atolye-alt-yazi {
-        color: #cbd5e1;
-        font-size: 0.92rem;
-        line-height: 1.5;
-        margin: 0 0 18px 0;
-        text-align: left !important;
-      }
-
-      .atolye-mini-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-      }
-
-      .atolye-mini-kart {
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: 10px;
-        padding: 12px 14px;
-        backdrop-filter: blur(4px);
-      }
-
-      .atolye-mini-kart strong {
-        display: block;
-        color: #ffffff;
-        font-size: 0.92rem;
-        margin-bottom: 4px;
-      }
-
-      .atolye-mini-kart span {
-        display: block;
-        color: #dbeafe;
-        font-size: 0.82rem;
-        line-height: 1.4;
-      }
-
-      @media (max-width: 600px) {
-        .atolye-mini-grid {
-          grid-template-columns: 1fr;
-        }
       }
 
       /* 3. BÖLÜM: KURSLAR BÖLÜMÜ */
@@ -1141,33 +1077,6 @@
             <li>Makinaların çalışma mantığını kavramaya yardımcı olur.</li>
             <li>Geniş STEM uygulamalarını bünyesinde barındırır.</li>
           </ul>
-        </div>
-        <div class="taslak-kutu atolye-kutu">
-          <div>
-            <h2>CodeBots Atölye Deneyimi</h2>
-            <p class="atolye-alt-yazi">
-              Teorik bilgiyi uygulamalı projelere dönüştüren güvenli ve ilham
-              verici öğrenme ortamı.
-            </p>
-          </div>
-          <div class="atolye-mini-grid">
-            <div class="atolye-mini-kart">
-              <strong>👩‍💻 Mühendis Eğitmenler</strong>
-              <span>Elektrik Elektronik Mühendisleri eşliğinde rehberlik</span>
-            </div>
-            <div class="atolye-mini-kart">
-              <strong>🧩 4–15 Yaş Odaklı</strong>
-              <span>Yaş ve seviyeye göre özel hazırlanmış müfredat</span>
-            </div>
-            <div class="atolye-mini-kart">
-              <strong>⚙️ Uygulamalı Projeler</strong>
-              <span>Lego Education, Arduino, Python ve 3D üretim</span>
-            </div>
-            <div class="atolye-mini-kart">
-              <strong>🏅 Sertifikalı Gelişim</strong>
-              <span>Somut proje çıktıları ve başarı belgesi</span>
-            </div>
-          </div>
         </div>
       </div>
     </div>
