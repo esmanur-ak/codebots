@@ -3,7 +3,6 @@ const session = require('express-session');
 const path = require('path');
 const multer = require('multer');
 const fs = require('fs');
-const { sertifikaPdfUret } = require('./sertifikaOlustur');
 
 const app = express();
 
@@ -98,71 +97,6 @@ db.query('SELECT 1')
     });
 
 // ==========================================
-// VELİ GİRİŞ & KAYIT API YOLLARI
-// ==========================================
-
-// ==========================================
-// 1. Veli Kayıt Noktası (POST - UYUMLU)
-// ==========================================
-app.post('/api/kayit', async (req, res) => {
-    const { veli_adi, ogrenci_adi, e_posta, sifre } = req.body;
-
-    const vAd = veli_adi || req.body.veli_ad_soyad || req.body.veliAd;
-    const oAd = ogrenci_adi || req.body.ogrenci_ad_soyad || req.body.ogrenciAd;
-    const email = e_posta || req.body.eposta;
-
-    try {
-        const kontrolSql = 'SELECT * FROM kullanicilar WHERE eposta = ?';
-        const [results] = await db.query(kontrolSql, [email]);
-
-        if (results.length > 0) {
-            return res.status(400).json({ error: 'Bu e-posta adresiyle zaten bir hesap var!' });
-        }
-
-        const sql = 'INSERT INTO kullanicilar (veli_ad_soyad, ogrenci_ad_soyad, eposta, sifre) VALUES (?, ?, ?, ?)';
-        const [result] = await db.query(sql, [vAd, oAd, email, sifre]);
-
-        res.status(201).json({
-            message: 'Hesabınız başarıyla oluşturuldu!',
-            id: result.insertId,
-            veli_adi: vAd,
-            ogrenci_adi: oAd
-        });
-    } catch (err) {
-        console.error('Kayıt esnasında hata:', err);
-        return res.status(500).json({ error: 'Veri tabanı hatası veya kayıt yapılamadı.' });
-    }
-});
-
-// ==========================================
-// 2. Veli Giriş Noktası (POST - UYUMLU)
-// ==========================================
-app.post('/api/giris', async (req, res) => {
-    const { e_posta, sifre } = req.body;
-    const email = e_posta || req.body.eposta;
-
-    try {
-        const sql = 'SELECT * FROM kullanicilar WHERE eposta = ? AND sifre = ?';
-        const [results] = await db.query(sql, [email, sifre]);
-
-        if (results.length === 0) {
-            return res.status(401).json({ error: 'E-posta veya şifre hatalı!' });
-        }
-
-        const kullanici = results[0];
-        res.json({
-            message: 'Giriş başarılı!',
-            id: kullanici.id,
-            veli_adi: kullanici.veli_ad_soyad,
-            ogrenci_adi: kullanici.ogrenci_ad_soyad
-        });
-    } catch (err) {
-        console.error('Giriş esnasında hata:', err);
-        return res.status(500).json({ error: 'Veri tabanı hatası' });
-    }
-});
-
-// ==========================================
 // ADMIN PANELİ ŞİFRE KORUMASI
 // ==========================================
 const ADMIN_KULLANICI_ADI = 'elifgök';
@@ -202,127 +136,6 @@ app.post('/api/admin/cikis', (req, res) => {
 
 app.get('/admin', adminSayfaKontrol, (req, res) => {
     res.sendFile(path.join(__dirname, 'admin-korumali', 'admin.html'));
-});
-
-app.get('/api/admin/kullanicilar', adminApiKontrol, async (req, res) => {
-    try {
-        // 1. SQL sorgusuna 'sertifika_hazir' kolonunu ekledik (Aiven'dan bu bilgiyi de getirecek)
-        const sql = 'SELECT id, veli_ad_soyad, ogrenci_ad_soyad, eposta, sertifika_hazir FROM kullanicilar ORDER BY id DESC';
-        const [results] = await db.query(sql);
-
-        const duzenlenmisKullanicilar = results.map(kullanici => ({
-            id: kullanici.id,
-            veli_adi: kullanici.veli_ad_soyad,
-            ogrenci_adi: kullanici.ogrenci_ad_soyad,
-            e_posta: kullanici.eposta,
-            // 2. Sabit 0 yerine veritabanındaki gerçek durum bilgisini (0 veya 1) gönderiyoruz
-            sertifika_durumu: kullanici.sertifika_hazir
-        }));
-
-        res.json(duzenlenmisKullanicilar);
-    } catch (err) {
-        console.error('Veliler çekilirken hata:', err);
-        return res.status(500).json({ error: 'Veri tabanı hatası' });
-    }
-});
-
-// ==========================================
-// SERTİFİKA TANIMLAMA API YOLU
-// ==========================================
-app.post('/api/admin/sertifika-ekle', adminApiKontrol, async (req, res) => {
-    const { kullanici_id } = req.body;
-
-    try {
-        const sql = 'SELECT * FROM kullanicilar WHERE id = ?';
-        const [results] = await db.query(sql, [kullanici_id]);
-
-        if (results.length === 0) {
-            return res.status(404).json({ error: 'Kullanıcı bulunamadı' });
-        }
-
-        const kullanici = results[0];
-        const yil = new Date().getFullYear();
-        const sertifikaNo = `CB-${yil}-${String(kullanici.id).padStart(4, '0')}`;
-        const tarih = new Date().toLocaleDateString('tr-TR');
-
-        let pdfBuffer = null;
-        const dosyaAdi = `sertifika-${kullanici.id}.pdf`;
-        const sertifikaUrl = `/uploads/sertifikalar/${dosyaAdi}`;
-
-        try {
-            pdfBuffer = await sertifikaPdfUret({
-                ogrenciAdi: kullanici.ogrenci_ad_soyad,
-                tarih,
-                sertifikaNo,
-            });
-
-            const sertifikaKlasoru = path.join(__dirname, 'uploads', 'sertifikalar');
-            if (!fs.existsSync(sertifikaKlasoru)) {
-                fs.mkdirSync(sertifikaKlasoru, { recursive: true });
-            }
-            fs.writeFileSync(path.join(sertifikaKlasoru, dosyaAdi), pdfBuffer);
-        } catch (pdfHata) {
-            console.warn('Puppeteer ile PDF üretilemedi (muhtemelen sunucuda Chromium bağımlılıkları eksik), ancak veritabanı güncellemesi ile devam ediliyor:', pdfHata);
-            // Puppeteer sunucuda hata verse bile, veli arayüzünde indirme işlemi dinamik olarak (html2pdf.js ile)
-            // tarayıcı üzerinde yapıldığı için tanımlama işlemini engellemiyoruz.
-        }
-
-        // Kullanıcının sertifika durumunu veritabanında güncelliyoruz
-        const guncelleSql = 'UPDATE kullanicilar SET sertifika_hazir = 1 WHERE id = ?';
-        await db.query(guncelleSql, [kullanici_id]);
-
-        res.json({
-            message: 'Sertifika başarıyla tanımlandı!',
-            sertifikaUrl,
-        });
-
-    } catch (error) {
-        console.error('Sertifika oluşturulurken genel hata:', error);
-        res.status(500).json({ error: 'Sertifika oluşturulamadı' });
-    }
-});
-
-// ==========================================
-// ÖĞRENCİ SERTİFİKA DURUMU SORGULAMA
-// ==========================================
-app.get('/api/sertifika-durumu/:id', async (req, res) => {
-    const { id } = req.params;
-    try {
-        const sql = 'SELECT id, ogrenci_ad_soyad, sertifika_hazir FROM kullanicilar WHERE id = ?';
-        const [results] = await db.query(sql, [id]);
-
-        if (results.length === 0) {
-            return res.status(404).json({ error: 'Kullanıcı bulunamadı' });
-        }
-
-        const kullanici = results[0];
-
-        if (kullanici.sertifika_hazir === 1) {
-            const yil = new Date().getFullYear();
-            const sertifikaNo = `CB-${yil}-${String(kullanici.id).padStart(4, '0')}`;
-            const tarih = new Date().toLocaleDateString('tr-TR');
-            const dosyaAdi = `sertifika-${kullanici.id}.pdf`;
-            const sertifikaUrl = `/uploads/sertifikalar/${dosyaAdi}`;
-
-            return res.json({
-                hazir: true,
-                sertifikaNo: sertifikaNo,
-                tarih: tarih,
-                sertifikaUrl: sertifikaUrl
-            });
-        }
-
-        res.json({
-            hazir: false,
-            sertifikaNo: null,
-            tarih: null,
-            sertifikaUrl: null
-        });
-
-    } catch (err) {
-        console.error('Sertifika durumu sorgulanırken hata:', err);
-        return res.status(500).json({ error: 'Veri tabanı hatası' });
-    }
 });
 
 // ==========================================
@@ -495,13 +308,11 @@ app.get('/api/tablo-kontrol', async (req, res) => {
         const [kurslarYapisi] = await db.query('DESCRIBE kurslar');
         const [referanslarYapisi] = await db.query('DESCRIBE referanslar');
         const [mesajlarYapisi] = await db.query('DESCRIBE mesajlar');
-        const [kullanicilarYapisi] = await db.query('DESCRIBE kullanicilar');
 
         res.json({
             kurslar: kurslarYapisi,
             referanslar: referanslarYapisi,
-            mesajlar: mesajlarYapisi,
-            kullanicilar: kullanicilarYapisi
+            mesajlar: mesajlarYapisi
         });
     } catch (err) {
         res.status(500).json({
