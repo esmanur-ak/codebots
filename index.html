@@ -203,19 +203,54 @@
         position: relative;
       }
 
-      .welcome-badge {
+      .welcome-brand-header {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 12px;
         background: #ffffff;
         border: 1px solid #dbeafe;
-        color: #1d4ed8;
-        font-size: 0.88rem;
+        padding: 10px 18px;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+        margin-bottom: 22px;
+        text-align: left;
+      }
+
+      .welcome-brand-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #eff6ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.45rem;
+        flex-shrink: 0;
+      }
+
+      .welcome-brand-text {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .welcome-brand-name {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #0056b3;
+        letter-spacing: -0.3px;
+        line-height: 1.2;
+      }
+
+      .welcome-brand-name span {
+        color: #0f172a;
+      }
+
+      .welcome-brand-sub {
+        font-size: 0.72rem;
         font-weight: 700;
-        padding: 7px 14px;
-        border-radius: 999px;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.07);
-        margin-bottom: 20px;
+        color: #64748b;
+        letter-spacing: 0.7px;
+        margin-top: 2px;
       }
 
       .welcome-title {
@@ -463,6 +498,11 @@
           gap: 24px;
         }
 
+        .welcome-brand-header {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
         .welcome-subtitle {
           margin-left: auto;
           margin-right: auto;
@@ -506,16 +546,51 @@
         }
       }
 
-      /* 2. BÖLÜM: HERO ALANI (4 BÜYÜK KUTU) */
+      /* 2. BÖLÜM: HAKKIMIZDA / BİZ KİMİZ ALANI */
       .hero-section {
         background: linear-gradient(180deg, #f8fafc 0%, #eff5ff 100%);
-        padding: 60px 5%;
+        padding: 64px 5%;
+      }
+
+      .hakkimizda-ust {
+        max-width: 1200px;
+        margin: 0 auto 38px auto;
+        text-align: center;
+      }
+
+      .hakkimizda-etiket {
+        display: inline-block;
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        color: #1d4ed8;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+
+      .hakkimizda-baslik {
+        margin: 0 0 10px 0;
+        font-size: clamp(1.75rem, 2.8vw, 2.2rem);
+        font-weight: 800;
+        color: #0f2557;
+      }
+
+      .hakkimizda-alt {
+        margin: 0 auto;
+        max-width: 600px;
+        color: #64748b;
+        font-size: 1rem;
+        line-height: 1.6;
       }
 
       .grid-konteyner {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 25px;
+        gap: 26px;
         max-width: 1200px;
         margin: 0 auto;
       }
@@ -527,41 +602,142 @@
       }
 
       .taslak-kutu {
-        background: white;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-        border-left: 5px solid #0056b3;
-        transition: transform 0.2s;
+        position: relative;
+        overflow: hidden;
+        background: #ffffff;
+        padding: 32px 28px 30px 28px;
+        border-radius: 20px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 10px 30px rgba(15, 37, 87, 0.05);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .taslak-kutu::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #1d6ef2, #38bdf8);
+      }
+
+      .taslak-kutu.kart-mor::before {
+        background: linear-gradient(90deg, #4f46e5, #3b82f6);
+      }
+
+      .taslak-kutu.kart-yesil::before {
+        background: linear-gradient(90deg, #059669, #38bdf8);
       }
 
       .taslak-kutu:hover {
-        transform: translateY(-5px);
+        transform: translateY(-6px);
+        box-shadow: 0 18px 38px rgba(15, 37, 87, 0.09);
+        border-color: #bfdbfe;
+      }
+
+      .kart-ust {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .kart-ikon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+      }
+
+      .kart-mor .kart-ikon {
+        background: #eef2ff;
+        border-color: #c7d2fe;
+      }
+
+      .kart-yesil .kart-ikon {
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+      }
+
+      .kart-alt-etiket {
+        display: block;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: #1d6ef2;
+        margin-bottom: 3px;
+      }
+
+      .kart-mor .kart-alt-etiket {
+        color: #4f46e5;
+      }
+
+      .kart-yesil .kart-alt-etiket {
+        color: #059669;
       }
 
       .taslak-kutu h2 {
-        margin-top: 0;
-        color: #0056b3;
-        font-size: 1.5rem;
-        margin-bottom: 15px;
+        margin: 0;
+        color: #0f2557;
+        font-size: 1.28rem;
+        font-weight: 800;
+        line-height: 1.25;
       }
 
       .taslak-kutu p {
-        line-height: 1.6;
-        font-size: 0.95rem;
+        line-height: 1.75;
+        font-size: 0.96rem;
+        color: #475569;
         margin: 0;
-        text-align: justify;
+        text-align: left;
       }
 
-      .taslak-kutu ul {
+      .kazanim-liste {
+        list-style: none;
         margin: 0;
-        padding-left: 20px;
-        line-height: 1.6;
-        font-size: 0.95rem;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
       }
 
-      .taslak-kutu li {
-        margin-bottom: 8px;
+      .kazanim-liste li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: #475569;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin: 0;
+        padding: 8px 12px;
+        background: #f8fafc;
+        border: 1px solid #eef2f7;
+        border-radius: 10px;
+      }
+
+      .kazanim-tik {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #dcfce7;
+        color: #15803d;
+        font-size: 0.78rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 1px;
       }
 
       /* 3. BÖLÜM: KURSLAR BÖLÜMÜ */
@@ -820,9 +996,12 @@
     <section class="welcome-hero" aria-label="Hoş Geldiniz">
       <div class="welcome-container">
         <div class="welcome-copy">
-          <div class="welcome-badge">
-            <span>🚀</span>
-            <span>4–15 Yaş Robotik &amp; Kodlama Akademisi</span>
+          <div class="welcome-brand-header">
+            <div class="welcome-brand-icon" aria-hidden="true">🤖</div>
+            <div class="welcome-brand-text">
+              <span class="welcome-brand-name">CodeBots <span>Bilişim Akademi</span></span>
+              <span class="welcome-brand-sub">ROBOTİK VE KODLAMA ATÖLYESİ</span>
+            </div>
           </div>
 
           <h1 class="welcome-title">
@@ -1006,43 +1185,25 @@
       </div>
     </section>
 
-    <!-- 2. BÖLÜM: HERO (ORİJİNAL AFİŞ METİNLERİ) -->
+    <!-- 2. BÖLÜM: HAKKIMIZDA (3 KART) -->
     <div class="hero-section" id="biz-kimiz" style="scroll-margin-top: 80px">
-      <div
-        style="
-          max-width: 1200px;
-          margin: 0 auto 30px auto;
-          display: flex;
-          align-items: center;
-          gap: 10px;
-        "
-      >
-        <span style="font-size: 1.8rem">🤖</span>
-        <div style="display: flex; flex-direction: column">
-          <span
-            style="
-              font-size: 1.4rem;
-              font-weight: 800;
-              color: #0056b3;
-              letter-spacing: -0.5px;
-              line-height: 1.2;
-            "
-            >CodeBots <span style="color: #0f172a">Bilişim Akademi</span></span
-          >
-          <span
-            style="
-              font-size: 0.85rem;
-              font-weight: 600;
-              color: #64748b;
-              letter-spacing: 0.5px;
-            "
-            >ROBOTİK VE KODLAMA ATÖLYESİ</span
-          >
-        </div>
+      <div class="hakkimizda-ust">
+        <span class="hakkimizda-etiket">Hakkımızda</span>
+        <h2 class="hakkimizda-baslik">Bizi Yakından Tanıyın</h2>
+        <p class="hakkimizda-alt">
+          Mühendislik temelli eğitim yaklaşımımız, vizyonumuz ve çocuklarımıza
+          kazandırdığımız beceriler
+        </p>
       </div>
       <div class="grid-konteyner">
         <div class="taslak-kutu">
-          <h2>Biz kimiz?</h2>
+          <div class="kart-ust">
+            <div class="kart-ikon" aria-hidden="true">🎓</div>
+            <div>
+              <span class="kart-alt-etiket">2023'ten Beri</span>
+              <h2>Biz kimiz?</h2>
+            </div>
+          </div>
           <p>
             Codebots Bilişim Akademi 2023 yılının nisan ayında
             <strong
@@ -1056,8 +1217,14 @@
           </p>
         </div>
 
-        <div class="taslak-kutu">
-          <h2>Vizyonumuz nedir ?</h2>
+        <div class="taslak-kutu kart-mor">
+          <div class="kart-ust">
+            <div class="kart-ikon" aria-hidden="true">🚀</div>
+            <div>
+              <span class="kart-alt-etiket">Gelecek Vizyonumuz</span>
+              <h2>Vizyonumuz nedir?</h2>
+            </div>
+          </div>
           <p>
             Codebots Bilişim Akademi, teknoloji çağı çocuklarına teknolojiyi
             faydalı kullanma konusunda rehberlik etmeyi ve çocukları bu
@@ -1068,14 +1235,20 @@
           </p>
         </div>
 
-        <div class="taslak-kutu">
-          <h2>Robotik&Kodlama bize neler kazandırır?</h2>
-          <ul>
-            <li>Analitik düşünmeyi geliştirir.</li>
-            <li>El-göz koordinasyonunu güçlendirir.</li>
-            <li>Problem çözme konusunda büyük katkı sağlar.</li>
-            <li>Makinaların çalışma mantığını kavramaya yardımcı olur.</li>
-            <li>Geniş STEM uygulamalarını bünyesinde barındırır.</li>
+        <div class="taslak-kutu kart-yesil">
+          <div class="kart-ust">
+            <div class="kart-ikon" aria-hidden="true">⚡</div>
+            <div>
+              <span class="kart-alt-etiket">5 Temel Kazanım</span>
+              <h2>Robotik &amp; Kodlama Neler Kazandırır?</h2>
+            </div>
+          </div>
+          <ul class="kazanim-liste">
+            <li><span class="kazanim-tik" aria-hidden="true">✓</span><span>Analitik düşünmeyi geliştirir.</span></li>
+            <li><span class="kazanim-tik" aria-hidden="true">✓</span><span>El-göz koordinasyonunu güçlendirir.</span></li>
+            <li><span class="kazanim-tik" aria-hidden="true">✓</span><span>Problem çözme konusunda büyük katkı sağlar.</span></li>
+            <li><span class="kazanim-tik" aria-hidden="true">✓</span><span>Makinaların çalışma mantığını kavramaya yardımcı olur.</span></li>
+            <li><span class="kazanim-tik" aria-hidden="true">✓</span><span>Geniş STEM uygulamalarını bünyesinde barındırır.</span></li>
           </ul>
         </div>
       </div>
