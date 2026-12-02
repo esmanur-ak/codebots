@@ -338,7 +338,7 @@
       }
 
       .robot-wave-arm {
-        transform-origin: 96px 214px;
+        transform-origin: 116px 214px;
         animation: robotWave 2.6s ease-in-out infinite;
       }
 
@@ -508,11 +508,7 @@
 
       /* 2. BÖLÜM: HERO ALANI (4 BÜYÜK KUTU) */
       .hero-section {
-        background:
-          linear-gradient(rgba(240, 244, 248, 0.95), rgba(240, 244, 248, 0.95)),
-          url("https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80");
-        background-size: cover;
-        background-position: center;
+        background: linear-gradient(180deg, #f8fafc 0%, #eff5ff 100%);
         padding: 60px 5%;
       }
 
@@ -562,12 +558,74 @@
         margin-bottom: 8px;
       }
 
-      .resim-kutusu {
-        background-image: url("https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=600&q=80");
-        background-size: cover;
-        background-position: center;
+      .atolye-kutu {
+        background: linear-gradient(135deg, #0f2557 0%, #0056b3 100%);
+        color: #ffffff;
         border-left: none;
-        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .atolye-kutu::after {
+        content: "";
+        position: absolute;
+        top: -45px;
+        right: -45px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(96, 165, 250, 0.25) 0%, rgba(96, 165, 250, 0) 70%);
+        pointer-events: none;
+      }
+
+      .atolye-kutu h2 {
+        color: #ffffff;
+        margin-bottom: 8px;
+      }
+
+      .atolye-alt-yazi {
+        color: #cbd5e1;
+        font-size: 0.92rem;
+        line-height: 1.5;
+        margin: 0 0 18px 0;
+        text-align: left !important;
+      }
+
+      .atolye-mini-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .atolye-mini-kart {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 10px;
+        padding: 12px 14px;
+        backdrop-filter: blur(4px);
+      }
+
+      .atolye-mini-kart strong {
+        display: block;
+        color: #ffffff;
+        font-size: 0.92rem;
+        margin-bottom: 4px;
+      }
+
+      .atolye-mini-kart span {
+        display: block;
+        color: #dbeafe;
+        font-size: 0.82rem;
+        line-height: 1.4;
+      }
+
+      @media (max-width: 600px) {
+        .atolye-mini-grid {
+          grid-template-columns: 1fr;
+        }
       }
 
       /* 3. BÖLÜM: KURSLAR BÖLÜMÜ */
@@ -705,13 +763,6 @@
         .taslak-kutu {
           width: 100% !important;
           box-sizing: border-box;
-        }
-
-        /* 6. Eğer resim kutusu mobilde boş veya çok küçük kalıyorsa min-yükseklik ver */
-        .resim-kutusu {
-          min-height: 250px !important;
-          background-size: cover !important;
-          background-position: center !important;
         }
 
         /* 7. Kurslar Grid Yapısını Mobilde Tek Sütun Yap */
@@ -926,23 +977,23 @@
 
             <!-- Waving Left/Right Arm (viewer's left) -->
             <g class="robot-wave-arm">
-              <path d="M96 214 C72 204, 54 182, 54 156" stroke="#c8daf4" stroke-width="24" stroke-linecap="round" fill="none"/>
-              <path d="M96 214 C72 204, 54 182, 54 156" stroke="#ffffff" stroke-width="18" stroke-linecap="round" fill="none"/>
-              <circle cx="72" cy="192" r="10" fill="url(#cbBlueGrad)"/>
+              <path d="M118 214 C82 204, 58 182, 56 156" stroke="#c8daf4" stroke-width="24" stroke-linecap="round" fill="none"/>
+              <path d="M118 214 C82 204, 58 182, 56 156" stroke="#ffffff" stroke-width="18" stroke-linecap="round" fill="none"/>
+              <circle cx="75" cy="192" r="10" fill="url(#cbBlueGrad)"/>
               <!-- Cute Hand -->
-              <circle cx="52" cy="149" r="15" fill="#1e293b"/>
-              <line x1="43" y1="138" x2="40" y2="127" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>
-              <line x1="51" y1="135" x2="50" y2="123" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>
-              <line x1="59" y1="136" x2="60" y2="125" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>
-              <line x1="65" y1="143" x2="72" y2="136" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="54" cy="149" r="15" fill="#1e293b"/>
+              <line x1="45" y1="138" x2="42" y2="127" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="53" y1="135" x2="52" y2="123" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="61" y1="136" x2="62" y2="125" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="67" y1="143" x2="74" y2="136" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
             </g>
 
             <!-- Right Arm (viewer's right) -->
             <g>
-              <path d="M254 214 C274 226, 282 246, 276 266" stroke="#c8daf4" stroke-width="22" stroke-linecap="round" fill="none"/>
-              <path d="M254 214 C274 226, 282 246, 276 266" stroke="#ffffff" stroke-width="16" stroke-linecap="round" fill="none"/>
-              <circle cx="274" cy="240" r="9.5" fill="url(#cbBlueGrad)"/>
-              <circle cx="274" cy="268" r="13" fill="#1e293b"/>
+              <path d="M234 214 C264 224, 276 244, 272 266" stroke="#c8daf4" stroke-width="22" stroke-linecap="round" fill="none"/>
+              <path d="M234 214 C264 224, 276 244, 272 266" stroke="#ffffff" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <circle cx="268" cy="240" r="9.5" fill="url(#cbBlueGrad)"/>
+              <circle cx="271" cy="268" r="13" fill="#1e293b"/>
             </g>
 
             <!-- Legs -->
@@ -955,10 +1006,9 @@
             <rect x="114" y="190" width="124" height="98" rx="44" fill="url(#cbBodyGrad)" stroke="#d2e2f7" stroke-width="2"/>
             <!-- Neck -->
             <rect x="150" y="176" width="52" height="20" rx="8" fill="#1e293b"/>
-            <!-- Chest Badge -->
-            <rect x="145" y="213" width="62" height="48" rx="14" fill="url(#cbBlueGrad)"/>
-            <rect x="148" y="216" width="56" height="42" rx="12" fill="#0f2557" opacity="0.22"/>
-            <text x="176" y="244" text-anchor="middle" fill="#e0f2fe" font-family="Consolas, monospace" font-size="21" font-weight="800">&lt;/&gt;</text>
+            <!-- Chest Badge (CodeBots Logo) -->
+            <rect x="128" y="216" width="96" height="46" rx="14" fill="#ffffff" stroke="url(#cbBlueGrad)" stroke-width="3"/>
+            <image href="codebots-logo.png" x="134" y="220" width="84" height="38" preserveAspectRatio="xMidYMid meet"/>
 
             <!-- Ear Headphones -->
             <rect x="78" y="106" width="24" height="48" rx="12" fill="url(#cbBlueGrad)"/>
@@ -1092,7 +1142,33 @@
             <li>Geniş STEM uygulamalarını bünyesinde barındırır.</li>
           </ul>
         </div>
-        <div class="taslak-kutu resim-kutusu"></div>
+        <div class="taslak-kutu atolye-kutu">
+          <div>
+            <h2>CodeBots Atölye Deneyimi</h2>
+            <p class="atolye-alt-yazi">
+              Teorik bilgiyi uygulamalı projelere dönüştüren güvenli ve ilham
+              verici öğrenme ortamı.
+            </p>
+          </div>
+          <div class="atolye-mini-grid">
+            <div class="atolye-mini-kart">
+              <strong>👩‍💻 Mühendis Eğitmenler</strong>
+              <span>Elektrik Elektronik Mühendisleri eşliğinde rehberlik</span>
+            </div>
+            <div class="atolye-mini-kart">
+              <strong>🧩 4–15 Yaş Odaklı</strong>
+              <span>Yaş ve seviyeye göre özel hazırlanmış müfredat</span>
+            </div>
+            <div class="atolye-mini-kart">
+              <strong>⚙️ Uygulamalı Projeler</strong>
+              <span>Lego Education, Arduino, Python ve 3D üretim</span>
+            </div>
+            <div class="atolye-mini-kart">
+              <strong>🏅 Sertifikalı Gelişim</strong>
+              <span>Somut proje çıktıları ve başarı belgesi</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
