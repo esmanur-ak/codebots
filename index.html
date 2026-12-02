@@ -1743,7 +1743,8 @@
       const navLinksContainer = document.getElementById("nav-links-container");
 
       if (hamburgerBtn && navLinksContainer) {
-        hamburgerBtn.addEventListener("click", () => {
+        hamburgerBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
           navLinksContainer.classList.toggle("active");
         });
 
@@ -1753,6 +1754,25 @@
           link.addEventListener("click", () => {
             navLinksContainer.classList.remove("active");
           });
+        });
+
+        // Menü dışına tıklanınca veya dokunulunca menüyü kapat
+        const menuDisiKapat = (e) => {
+          if (
+            navLinksContainer.classList.contains("active") &&
+            !navLinksContainer.contains(e.target) &&
+            !hamburgerBtn.contains(e.target)
+          ) {
+            navLinksContainer.classList.remove("active");
+          }
+        };
+
+        document.addEventListener("click", menuDisiKapat);
+        document.addEventListener("touchstart", menuDisiKapat, { passive: true });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            navLinksContainer.classList.remove("active");
+          }
         });
       }
     </script>
