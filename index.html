@@ -620,16 +620,8 @@
         top: 0;
         left: 0;
         right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, #1d6ef2, #38bdf8);
-      }
-
-      .taslak-kutu.kart-mor::before {
-        background: linear-gradient(90deg, #4f46e5, #3b82f6);
-      }
-
-      .taslak-kutu.kart-yesil::before {
-        background: linear-gradient(90deg, #059669, #38bdf8);
+        height: 3px;
+        background: linear-gradient(90deg, #0056b3, #3b82f6);
       }
 
       .taslak-kutu:hover {
@@ -658,32 +650,14 @@
         flex-shrink: 0;
       }
 
-      .kart-mor .kart-ikon {
-        background: #eef2ff;
-        border-color: #c7d2fe;
-      }
-
-      .kart-yesil .kart-ikon {
-        background: #ecfdf5;
-        border-color: #a7f3d0;
-      }
-
       .kart-alt-etiket {
         display: block;
         font-size: 0.74rem;
         font-weight: 700;
         letter-spacing: 0.8px;
         text-transform: uppercase;
-        color: #1d6ef2;
+        color: #0056b3;
         margin-bottom: 3px;
-      }
-
-      .kart-mor .kart-alt-etiket {
-        color: #4f46e5;
-      }
-
-      .kart-yesil .kart-alt-etiket {
-        color: #059669;
       }
 
       .taslak-kutu h2 {
@@ -708,36 +682,43 @@
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 11px;
       }
 
       .kazanim-liste li {
         display: flex;
         align-items: flex-start;
-        gap: 10px;
+        gap: 11px;
         color: #475569;
         font-size: 0.95rem;
-        line-height: 1.5;
+        line-height: 1.55;
         margin: 0;
-        padding: 8px 12px;
-        background: #f8fafc;
-        border: 1px solid #eef2f7;
-        border-radius: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .kazanim-liste li:first-child {
+        padding-top: 2px;
+      }
+
+      .kazanim-liste li:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
       }
 
       .kazanim-tik {
         width: 22px;
         height: 22px;
         border-radius: 50%;
-        background: #dcfce7;
-        color: #15803d;
-        font-size: 0.78rem;
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        color: #0056b3;
+        font-size: 0.76rem;
         font-weight: 800;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        margin-top: 1px;
+        margin-top: 2px;
       }
 
       /* 3. BÖLÜM: KURSLAR BÖLÜMÜ */
@@ -1217,7 +1198,7 @@
           </p>
         </div>
 
-        <div class="taslak-kutu kart-mor">
+        <div class="taslak-kutu">
           <div class="kart-ust">
             <div class="kart-ikon" aria-hidden="true">🚀</div>
             <div>
@@ -1235,7 +1216,7 @@
           </p>
         </div>
 
-        <div class="taslak-kutu kart-yesil">
+        <div class="taslak-kutu">
           <div class="kart-ust">
             <div class="kart-ikon" aria-hidden="true">⚡</div>
             <div>
