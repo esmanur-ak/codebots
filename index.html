@@ -1279,216 +1279,23 @@
     <!-- YENİ EKLENEN İŞ BİRLİKLERİMİZ & REFERANSLARIMIZ ALANI -->
     <!-- ======================================================== -->
     <style>
-      .referans-vitrin {
-        display: grid;
-        grid-template-columns: 340px 1fr;
-        gap: 28px;
-        align-items: stretch;
-        text-align: left;
-        margin-top: 10px;
-      }
-
-      .referans-sekme-listesi {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .referans-sekme {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 13px 16px;
-        background: #ffffff;
-        border: 1.5px solid #e2e8f0;
-        border-radius: 14px;
+      #referanslar > div > div {
+        transition:
+          transform 0.3s ease-in-out,
+          box-shadow 0.3s ease-in-out !important;
         cursor: pointer;
-        text-align: left;
-        font-family: inherit;
-        transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
       }
 
-      .referans-sekme:hover {
-        border-color: #93c5fd;
-        background: #f8fbff;
-        transform: translateY(-1px);
-      }
+      #referanslar > div > div:hover {
+        transform: scale(1.03) !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
 
-      .referans-sekme.aktif {
-        background: #eff6ff;
-        border-color: #0056b3;
-        box-shadow: 0 8px 20px rgba(0, 86, 179, 0.1);
-      }
-
-      .referans-sekme-thumb {
-        width: 46px;
-        height: 46px;
-        border-radius: 10px;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        padding: 4px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        overflow: hidden;
-      }
-
-      .referans-sekme-thumb img {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
-        display: block;
-      }
-
-      .referans-sekme-bilgi {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-      }
-
-      .referans-sekme-ad {
-        color: #0f2557;
-        font-size: 0.96rem;
-        font-weight: 700;
-        line-height: 1.3;
-      }
-
-      .referans-sekme.aktif .referans-sekme-ad {
-        color: #0056b3;
-      }
-
-      .referans-sekme-alt {
-        color: #64748b;
-        font-size: 0.78rem;
-        font-weight: 600;
-        margin-top: 2px;
-      }
-
-      .referans-detay-kart {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 22px;
-        padding: 34px;
-        box-shadow: 0 12px 32px rgba(15, 37, 87, 0.05);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-
-      .referans-detay-icerik {
-        animation: refFadeIn 0.22s ease;
-      }
-
-      @keyframes refFadeIn {
-        from { opacity: 0; transform: translateY(4px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-
-      .referans-detay-gorsel-kutu {
-        width: 100%;
-        height: 210px;
-        background: #f8fafc;
-        border: 1px solid #eef2f7;
-        border-radius: 16px;
-        padding: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 24px;
-        box-sizing: border-box;
-      }
-
-      .referans-detay-gorsel-kutu img {
-        max-width: 100%;
-        max-height: 170px;
-        object-fit: contain;
-        border-radius: 10px;
-      }
-
-      .referans-detay-etiketler {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 14px;
-      }
-
-      .referans-detay-kategori {
-        display: inline-block;
-        background: #eff6ff;
-        border: 1px solid #dbeafe;
-        color: #0056b3;
-        font-size: 0.78rem;
-        font-weight: 700;
-        padding: 5px 12px;
-        border-radius: 999px;
-      }
-
-      .referans-detay-kurum {
-        display: inline-block;
-        background: #f1f5f9;
-        color: #475569;
-        font-size: 0.78rem;
-        font-weight: 600;
-        padding: 5px 12px;
-        border-radius: 999px;
-      }
-
-      .referans-detay-baslik {
-        color: #0f2557;
-        font-size: 1.55rem;
-        font-weight: 800;
-        margin: 0 0 12px 0;
-        line-height: 1.3;
-      }
-
-      .referans-detay-aciklama {
-        color: #475569;
-        font-size: 1rem;
-        line-height: 1.75;
-        margin: 0;
-        text-align: left;
-      }
-
-      @media (max-width: 860px) {
-        .referans-vitrin {
-          grid-template-columns: 1fr;
-          gap: 18px;
-        }
-
-        .referans-sekme-listesi {
-          flex-direction: row;
-          overflow-x: auto;
-          padding-bottom: 6px;
-          -webkit-overflow-scrolling: touch;
-        }
-
-        .referans-sekme {
-          flex: 0 0 auto;
-          min-width: 220px;
-          max-width: 260px;
-        }
-
-        .referans-detay-kart {
-          padding: 22px 18px;
-        }
-
-        .referans-detay-gorsel-kutu {
-          height: 170px;
-        }
-
-        .referans-detay-baslik {
-          font-size: 1.3rem;
-        }
-      }
-
-      @media (max-width: 600px) {
-        #is-birlikleri-baslik {
-          font-size: 0.85rem !important;
-          padding: 8px 16px !important;
-          border-radius: 10px !important;
+        @media (max-width: 600px) {
+          #is-birlikleri-baslik {
+            font-size: 0.85rem !important;
+            padding: 8px 16px !important;
+            border-radius: 10px !important;
+          }
         }
       }
     </style>
@@ -1537,15 +1344,324 @@
         için bölgenin en seçkin eğitim kurumlarıyla ortak projeler yürütüyoruz.
       </p>
 
-      <div id="referans-listesi" class="referans-vitrin">
-        <div id="referans-sekmeler" class="referans-sekme-listesi" role="tablist" aria-label="İş Birliklerimiz"></div>
-        <div id="referans-detay" class="referans-detay-kart" role="tabpanel"></div>
+      <div
+        id="referans-listesi"
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 30px;
+          margin-top: 20px;
+        "
+      >
+        <!-- 1. KART: BİTLİS EREN ÜNİVERSİTESİ -->
+        <div
+          style="
+            width: 350px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div
+              style="
+                width: 100%;
+                height: 180px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 20px;
+                background: #f8fafc;
+                border-radius: 14px;
+                padding: 10px;
+                box-sizing: border-box;
+              "
+            >
+              <img
+                src="/uploads/referanslar/bitlis-eren-uni.png"
+                alt="Bitlis Eren Üniversitesi"
+                style="max-width: 100%; max-height: 100%; object-fit: contain"
+              />
+            </div>
+            <span
+              style="
+                display: inline-block;
+                background: #e0f2fe;
+                color: #0369a1;
+                font-size: 0.75rem;
+                font-weight: 700;
+                padding: 4px 10px;
+                border-radius: 8px;
+                margin-bottom: 12px;
+              "
+              >Üniversite</span
+            >
+            <h3
+              style="
+                color: #1e293b;
+                font-size: 1.25rem;
+                font-weight: 700;
+                margin: 0 0 10px 0;
+                line-height: 1.3;
+              "
+            >
+              Bitlis Eren Üniversitesi(BEÜSEM)
+            </h3>
+            <p
+              style="
+                color: #64748b;
+                font-size: 0.9rem;
+                line-height: 1.5;
+                margin: 0;
+              "
+            >
+              Bitlis Eren Üniversitesi (BEÜSEM) ve Bitlis İl Milli Eğitim
+              Müdürlüğü iş birliğiyle düzenlenen Robotik Kodlama Kursu projesini
+              başarıyla tamamlamıştır. Üniversite bünyesinde yüz yüze
+              gerçekleştirilen bu özel eğitimi tamamlayan tüm öğrencilerimiz,
+              E-Devlet onaylı resmi sertifikalarını almaya hak kazanmıştır.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. KART: ÖZEL DENİZ YILDIZI BİLİŞİM PROGRAMI -->
+        <div
+          style="
+            width: 350px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div
+              style="
+                width: 100%;
+                height: 180px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 20px;
+                background: #f8fafc;
+                border-radius: 14px;
+                padding: 10px;
+                box-sizing: border-box;
+              "
+            >
+              <img
+                src="/uploads/referanslar/deniz-yildizi.png"
+                alt="Özel Deniz Yıldızı Bilişim Programı"
+                style="max-width: 100%; max-height: 100%; object-fit: contain"
+              />
+            </div>
+            <span
+              style="
+                display: inline-block;
+                background: #dcfce7;
+                color: #15803d;
+                font-size: 0.75rem;
+                font-weight: 700;
+                padding: 4px 10px;
+                border-radius: 8px;
+                margin-bottom: 12px;
+              "
+              >Eğitim Kurumu</span
+            >
+            <h3
+              style="
+                color: #1e293b;
+                font-size: 1.25rem;
+                font-weight: 700;
+                margin: 0 0 10px 0;
+                line-height: 1.3;
+              "
+            >
+              Özel Deniz Yıldızı Bilişim Programı
+            </h3>
+            <p
+              style="
+                color: #64748b;
+                font-size: 0.9rem;
+                line-height: 1.5;
+                margin: 0;
+              "
+            >
+              Erken yaşta STEM tabanlı kodlama eğitimleriyle geleceğin mühendis
+              adaylarının ufkunu genişleten kapsamlı bir akademik program
+              yürüttük.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. KART: ERDEMLİ ÇOCUKLAR -->
+        <div
+          style="
+            width: 350px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div
+              style="
+                width: 100%;
+                height: 180px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 20px;
+                background: #f8fafc;
+                border-radius: 14px;
+                padding: 10px;
+                box-sizing: border-box;
+              "
+            >
+              <img
+                src="/uploads/referanslar/erdemli-cocuklar.png"
+                alt="Erdemli Çocuklar"
+                style="max-width: 100%; max-height: 100%; object-fit: contain"
+              />
+            </div>
+            <span
+              style="
+                display: inline-block;
+                background: #fef3c7;
+                color: #b45309;
+                font-size: 0.75rem;
+                font-weight: 700;
+                padding: 4px 10px;
+                border-radius: 8px;
+                margin-bottom: 12px;
+              "
+              >Kreş & Gündüz Bakımevi</span
+            >
+            <h3
+              style="
+                color: #1e293b;
+                font-size: 1.25rem;
+                font-weight: 700;
+                margin: 0 0 10px 0;
+                line-height: 1.3;
+              "
+            >
+              Erdemli Çocuklar Akademisi
+            </h3>
+            <p
+              style="
+                color: #64748b;
+                font-size: 0.9rem;
+                line-height: 1.5;
+                margin: 0;
+              "
+            >
+              Çocuklarımızın algoritma mantığıyla genç yaşta tanışmasını
+              sağlayarak problem çözme yeteneklerini geliştiren harika atölyeler
+              gerçekleştirdik.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. KART: MİNİK ADIMLAR -->
+        <div
+          style="
+            width: 350px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          "
+        >
+          <div>
+            <div
+              style="
+                width: 100%;
+                height: 180px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 20px;
+                background: #f8fafc;
+                border-radius: 14px;
+                padding: 10px;
+                box-sizing: border-box;
+              "
+            >
+              <img
+                src="/uploads/referanslar/minik-adimlar.png"
+                alt="Minik Adımlar"
+                style="max-width: 100%; max-height: 100%; object-fit: contain"
+              />
+            </div>
+            <span
+              style="
+                display: inline-block;
+                background: #fae8ff;
+                color: #a21caf;
+                font-size: 0.75rem;
+                font-weight: 700;
+                padding: 4px 10px;
+                border-radius: 8px;
+                margin-bottom: 12px;
+              "
+              >Oyun Evi & Aktivite Merkezi</span
+            >
+            <h3
+              style="
+                color: #1e293b;
+                font-size: 1.25rem;
+                font-weight: 700;
+                margin: 0 0 10px 0;
+                line-height: 1.3;
+              "
+            >
+              Özel Tatvan Minik Adımlar Oyun Evi
+            </h3>
+            <p
+              style="
+                color: #64748b;
+                font-size: 0.9rem;
+                line-height: 1.5;
+                margin: 0;
+              "
+            >
+              Minik adımlarla büyük geleceğe! Eğlenceli mekanik kodlama kitleri
+              kullanarak çocukların motor becerilerini ve analitik düşünme
+              yetilerini destekledik.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
 
     <script>
       async function referanslariGetir() {
         try {
+          // Önce veritabanından çekmeyi dene
           let referanslar = [];
           try {
             const response = await fetch("/api/referanslar");
@@ -1559,144 +1675,75 @@
             );
           }
 
+          // Eğer veritabanından veri gelmediyse varsayılan statik listeyi kullan
           if (!referanslar || referanslar.length === 0) {
             referanslar = [
               {
-                kurum_adi: "Güroymak",
-                kategori: "Gelişim Merkezi",
-                gorsel: "/uploads/referanslar/ref-1790946628025.jpg",
-                baslik: "Özel Güroymak Hayal Anaokulu",
-                aciklama:
-                  "Erken yaşta algoritmik düşünme, robotik kodlama ve temel bilişim becerilerini destekleyerek çocukların hayal güçlerini ve problem çözme yeteneklerini geliştiren özel bir okul öncesi programı yürütüyoruz.",
-              },
-              {
-                kurum_adi: "Bitlis Eren Üniversitesi (BEÜSEM)",
-                kategori: "Üniversite",
+                kurum_adi: "Üniversite",
+                kategori: "BEÜSEM",
                 gorsel: "/uploads/referanslar/bitlis-eren-uni.png",
                 baslik: "Bitlis Eren Üniversitesi(BEÜSEM)",
                 aciklama:
                   "Bitlis Eren Üniversitesi (BEÜSEM) ve Bitlis İl Milli Eğitim Müdürlüğü iş birliğiyle düzenlenen Robotik Kodlama Kursu projesini başarıyla tamamlamıştır. Üniversite bünyesinde yüz yüze gerçekleştirilen bu özel eğitimi tamamlayan tüm öğrencilerimiz, E-Devlet onaylı resmi sertifikalarını almaya hak kazanmıştır.",
               },
               {
-                kurum_adi: "Deniz Yıldızı",
-                kategori: "Eğitim Kurumu",
+                kurum_adi: "Eğitim Kurumu",
+                kategori: "Deniz Yıldızı",
                 gorsel: "/uploads/referanslar/deniz-yildizi.png",
                 baslik: "Özel Deniz Yıldızı Bilişim Programı",
                 aciklama:
                   "Erken yaşta STEM tabanlı kodlama eğitimleriyle geleceğin mühendis adaylarının ufkunu genişleten kapsamlı bir akademik program yürüttük.",
               },
               {
-                kurum_adi: "Minik Adımlar",
-                kategori: "Gelişim Merkezi",
-                gorsel: "/uploads/referanslar/minik-adimlar.jpg",
-                baslik: "Özel Minik Adımlar Eğitim Ortaklığı",
+                kurum_adi: "Kreş & Gündüz Bakımevi",
+                kategori: "Erdemli Çocuklar",
+                gorsel: "/uploads/referanslar/erdemli-cocuklar.png",
+                baslik: "Erdemli Çocuklar Akademisi",
                 aciklama:
-                  "Çocukların motor becerilerini ve dijital okuryazarlık seviyelerini yukarı taşımak amacıyla eğlenceli kodlama müfredatımızı başarıyla uyguladık.",
+                  "Çocuklarımızın algoritma mantığıyla genç yaşta tanışmasını sağlayarak problem çözme yeteneklerini geliştiren harika atölyeler gerçekleştirdik.",
               },
               {
-                kurum_adi: "Erdemli Çocuklar",
-                kategori: "Eğitim Kurumu",
-                gorsel: "/uploads/referanslar/erdemli-cocuklar.png",
-                baslik: "Robotik Kodlama ve Algoritma Eğitimi İş Birliği",
+                kurum_adi: "Oyun Evi & Aktivite",
+                kategori: "Minik Adımlar",
+                gorsel: "/uploads/referanslar/minik-adimlar.jpg",
+                baslik: "Özel Tatvan Minik Adımlar Oyun Evi",
                 aciklama:
-                  "2025-2026 eğitim-öğretim döneminde kurum bünyesindeki minik mucitleri teknolojiyle tanıştırarak problem çözme ve analitik düşünme becerilerini geliştirdik.",
+                  "Minik adımlarla büyük geleceğe! Eğlenceli mekanik kodlama kitleri kullanarak çocukların motor becerilerini ve analitik düşünme yetilerini destekledik.",
               },
             ];
           }
 
-          const sekmelerAlani = document.getElementById("referans-sekmeler");
-          const detayAlani = document.getElementById("referans-detay");
-          if (!sekmelerAlani || !detayAlani) return;
+          const liste = document.getElementById("referans-listesi");
+          liste.innerHTML = "";
 
-          sekmelerAlani.innerHTML = "";
-
-          function detayiGoster(ref, seciliIndex) {
-            const butonlar = sekmelerAlani.querySelectorAll(".referans-sekme");
-            butonlar.forEach((btn, idx) => {
-              const aktifMi = idx === seciliIndex;
-              btn.classList.toggle("aktif", aktifMi);
-              btn.setAttribute("aria-selected", aktifMi ? "true" : "false");
-            });
-
-            detayAlani.innerHTML = "";
-            const icerik = document.createElement("div");
-            icerik.className = "referans-detay-icerik";
-
-            const gorselKutu = document.createElement("div");
-            gorselKutu.className = "referans-detay-gorsel-kutu";
-            const img = document.createElement("img");
-            img.src = ref.gorsel || "";
-            img.alt = ref.baslik || ref.kurum_adi || "İş Birliği Kurumu";
-            gorselKutu.appendChild(img);
-
-            const etiketler = document.createElement("div");
-            etiketler.className = "referans-detay-etiketler";
-
-            if (ref.kategori) {
-              const katSpan = document.createElement("span");
-              katSpan.className = "referans-detay-kategori";
-              katSpan.textContent = ref.kategori;
-              etiketler.appendChild(katSpan);
-            }
-            if (ref.kurum_adi) {
-              const kurumSpan = document.createElement("span");
-              kurumSpan.className = "referans-detay-kurum";
-              kurumSpan.textContent = ref.kurum_adi;
-              etiketler.appendChild(kurumSpan);
-            }
-
-            const baslik = document.createElement("h3");
-            baslik.className = "referans-detay-baslik";
-            baslik.textContent = ref.baslik || ref.kurum_adi || "";
-
-            const aciklama = document.createElement("p");
-            aciklama.className = "referans-detay-aciklama";
-            aciklama.textContent = ref.aciklama || "";
-
-            icerik.appendChild(gorselKutu);
-            icerik.appendChild(etiketler);
-            icerik.appendChild(baslik);
-            icerik.appendChild(aciklama);
-            detayAlani.appendChild(icerik);
-          }
+          // Etiketler için dönüşümlü renk şeması (mavi, yeşil, turuncu)
+          const renkler = [
+            { yazi: "#0056b3", zemin: "#e0f2fe" },
+            { yazi: "#15803d", zemin: "#dcfce7" },
+            { yazi: "#b45309", zemin: "#fef3c7" },
+          ];
 
           referanslar.forEach((ref, i) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "referans-sekme" + (i === 0 ? " aktif" : "");
-            btn.setAttribute("role", "tab");
-            btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+            const renk = renkler[i % renkler.length];
 
-            const thumb = document.createElement("div");
-            thumb.className = "referans-sekme-thumb";
-            const thumbImg = document.createElement("img");
-            thumbImg.src = ref.gorsel || "";
-            thumbImg.alt = ref.baslik || ref.kurum_adi || "";
-            thumb.appendChild(thumbImg);
-
-            const bilgi = document.createElement("div");
-            bilgi.className = "referans-sekme-bilgi";
-
-            const ad = document.createElement("span");
-            ad.className = "referans-sekme-ad";
-            ad.textContent = ref.baslik || ref.kurum_adi || "";
-
-            const alt = document.createElement("span");
-            alt.className = "referans-sekme-alt";
-            alt.textContent = ref.kategori || ref.kurum_adi || "";
-
-            bilgi.appendChild(ad);
-            bilgi.appendChild(alt);
-            btn.appendChild(thumb);
-            btn.appendChild(bilgi);
-
-            btn.addEventListener("click", () => detayiGoster(ref, i));
-            sekmelerAlani.appendChild(btn);
+            liste.innerHTML += `
+                    <div style="background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); border: 1px solid #e2e8f0; width: 350px; overflow: hidden; display: flex; flex-direction: column; text-align: left;">
+                        <div style="width: 100%; height: 220px; display: flex; align-items: center; justify-content: center; background: #ffffff; padding: 8px; box-sizing: border-box;">
+                            <img src="${ref.gorsel}" alt="${ref.kurum_adi}" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px;">
+                        </div>
+                        <div style="padding: 25px; display: flex; flex-direction: column; gap: 12px; background: #ffffff; border-top: 1px solid #f1f5f9;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: ${renk.yazi}; font-size: 0.75rem; font-weight: 700; background: ${renk.zemin}; padding: 6px 12px; border-radius: 6px; letter-spacing: 0.5px;">${ref.kurum_adi}</span>
+                                <span style="color: #94a3b8; font-size: 0.75rem; font-weight: 500;">${ref.kategori}</span>
+                            </div>
+                            <h3 style="color: #0f172a; font-size: 1.25rem; margin: 0; font-weight: 700; line-height: 1.3;">${ref.baslik}</h3>
+                            <p style="color: #64748b; font-size: 0.9rem; margin: 0; line-height: 1.5; text-align: justify;">
+                                ${ref.aciklama}
+                            </p>
+                        </div>
+                    </div>
+                `;
           });
-
-          if (referanslar.length > 0) {
-            detayiGoster(referanslar[0], 0);
-          }
         } catch (error) {
           console.error("Referanslar yüklenirken hata oluştu:", error);
         }
