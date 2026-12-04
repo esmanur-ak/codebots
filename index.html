@@ -1314,6 +1314,16 @@
       .referans-kart-yeni.one-cikan {
         padding: 32px 28px;
         justify-content: flex-start;
+        animation: bentoSwap 0.25s ease;
+      }
+
+      .referans-sag-grid .referans-kart-yeni {
+        cursor: pointer;
+      }
+
+      @keyframes bentoSwap {
+        from { opacity: 0.7; transform: scale(0.985); }
+        to { opacity: 1; transform: scale(1); }
       }
 
       .referans-gorsel-kutu {
@@ -1834,11 +1844,9 @@
               (r.kategori && r.kategori.toLowerCase().includes("üniversite")) ||
               (r.kurum_adi && r.kurum_adi.toLowerCase().includes("beüsem")),
           );
-          const seciliIndex = oneCikanIndex !== -1 ? oneCikanIndex : 0;
-          const oneCikan = referanslar[seciliIndex];
-          const digerleri = referanslar.filter((_, idx) => idx !== seciliIndex);
+          let seciliIndex = oneCikanIndex !== -1 ? oneCikanIndex : 0;
 
-          function kartOlustur(ref, oneCikanMi, index) {
+          function kartOlustur(ref, oneCikanMi, index, orijinalIndex) {
             const kart = document.createElement("div");
             kart.className = "referans-kart-yeni" + (oneCikanMi ? " one-cikan" : "");
 
@@ -1864,19 +1872,36 @@
             kart.appendChild(etiket);
             kart.appendChild(baslik);
             kart.appendChild(aciklama);
+
+            if (!oneCikanMi) {
+              kart.addEventListener("click", () => {
+                seciliIndex = orijinalIndex;
+                renderBento();
+              });
+            }
+
             return kart;
           }
 
-          if (oneCikan) {
-            liste.appendChild(kartOlustur(oneCikan, true, 0));
+          function renderBento() {
+            liste.innerHTML = "";
+            const oneCikan = referanslar[seciliIndex];
+            if (oneCikan) {
+              liste.appendChild(kartOlustur(oneCikan, true, 0, seciliIndex));
+            }
+
+            const sagGrid = document.createElement("div");
+            sagGrid.className = "referans-sag-grid";
+            let sagSayac = 0;
+            referanslar.forEach((ref, idx) => {
+              if (idx !== seciliIndex) {
+                sagGrid.appendChild(kartOlustur(ref, false, sagSayac++, idx));
+              }
+            });
+            liste.appendChild(sagGrid);
           }
 
-          const sagGrid = document.createElement("div");
-          sagGrid.className = "referans-sag-grid";
-          digerleri.forEach((ref, i) => {
-            sagGrid.appendChild(kartOlustur(ref, false, i));
-          });
-          liste.appendChild(sagGrid);
+          renderBento();
         } catch (error) {
           console.error("Referanslar yüklenirken hata oluştu:", error);
         }
