@@ -2474,21 +2474,33 @@
                   <stop offset="0%" stop-color="#f0f7ff"/>
                   <stop offset="100%" stop-color="#dbeafe"/>
                 </linearGradient>
+                <filter id="shPy" x="-10%" y="-10%" width="120%" height="125%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1e3a8a" flood-opacity="0.1"/>
+                </filter>
               </defs>
               <rect width="360" height="180" fill="url(#bgPy)"/>
-              <circle cx="310" cy="34" r="46" fill="#bfdbfe" opacity="0.45"/>
-              <circle cx="48" cy="150" r="38" fill="#bfdbfe" opacity="0.35"/>
-              <rect x="76" y="30" width="208" height="120" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-              <rect x="76" y="30" width="208" height="24" rx="14" fill="#eff6ff"/>
-              <rect x="76" y="44" width="208" height="10" fill="#eff6ff"/>
-              <circle cx="94" cy="42" r="3.5" fill="#93c5fd"/>
-              <circle cx="106" cy="42" r="3.5" fill="#60a5fa"/>
-              <circle cx="118" cy="42" r="3.5" fill="#3b82f6"/>
-              <rect x="96" y="68" width="76" height="9" rx="4.5" fill="#3b82f6" opacity="0.85"/>
-              <rect x="180" y="68" width="54" height="9" rx="4.5" fill="#93c5fd"/>
-              <rect x="112" y="86" width="110" height="9" rx="4.5" fill="#64748b" opacity="0.35"/>
-              <rect x="112" y="104" width="84" height="9" rx="4.5" fill="#38bdf8" opacity="0.75"/>
-              <rect x="96" y="122" width="132" height="9" rx="4.5" fill="#cbd5e1"/>
+              <circle cx="312" cy="32" r="48" fill="#bfdbfe" opacity="0.45"/>
+              <circle cx="46" cy="152" r="40" fill="#bfdbfe" opacity="0.35"/>
+              <g filter="url(#shPy)">
+                <rect x="68" y="24" width="224" height="132" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <path d="M68 38 C68 30 74 24 82 24 H278 C286 24 292 30 292 38 V50 H68 Z" fill="#eff6ff"/>
+                <circle cx="88" cy="37" r="3.5" fill="#93c5fd"/>
+                <circle cx="100" cy="37" r="3.5" fill="#60a5fa"/>
+                <circle cx="112" cy="37" r="3.5" fill="#3b82f6"/>
+                <rect x="234" y="30" width="44" height="14" rx="7" fill="#dbeafe"/>
+                <text x="256" y="40" text-anchor="middle" fill="#1d4ed8" font-family="Consolas, monospace" font-size="8.5" font-weight="800">main.py</text>
+                <text x="84" y="72" fill="#94a3b8" font-family="Consolas, monospace" font-size="10">1</text>
+                <rect x="100" y="64" width="44" height="8" rx="4" fill="#2563eb"/>
+                <rect x="150" y="64" width="66" height="8" rx="4" fill="#38bdf8"/>
+                <text x="84" y="92" fill="#94a3b8" font-family="Consolas, monospace" font-size="10">2</text>
+                <rect x="114" y="84" width="52" height="8" rx="4" fill="#60a5fa"/>
+                <rect x="172" y="84" width="82" height="8" rx="4" fill="#cbd5e1"/>
+                <text x="84" y="112" fill="#94a3b8" font-family="Consolas, monospace" font-size="10">3</text>
+                <rect x="114" y="104" width="94" height="8" rx="4" fill="#3b82f6" opacity="0.7"/>
+                <rect x="212" y="103" width="2.5" height="10" rx="1" fill="#1d4ed8"/>
+                <rect x="100" y="126" width="68" height="18" rx="9" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+                <text x="134" y="138" text-anchor="middle" fill="#0056b3" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700">▶ Çalıştır</text>
+              </g>
             </svg>`;
         }
 
@@ -2500,19 +2512,29 @@
                   <stop offset="0%" stop-color="#f8fafc"/>
                   <stop offset="100%" stop-color="#e0f2fe"/>
                 </linearGradient>
+                <filter id="shLego" x="-10%" y="-10%" width="120%" height="125%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#1e3a8a" flood-opacity="0.14"/>
+                </filter>
               </defs>
               <rect width="360" height="180" fill="url(#bgLego)"/>
-              <circle cx="64" cy="40" r="42" fill="#dbeafe" opacity="0.6"/>
-              <circle cx="300" cy="145" r="48" fill="#bae6fd" opacity="0.45"/>
-              <!-- Bottom Blue Block -->
-              <rect x="100" y="96" width="160" height="44" rx="8" fill="#2563eb"/>
-              <rect x="118" y="86" width="26" height="10" rx="3" fill="#3b82f6"/>
-              <rect x="167" y="86" width="26" height="10" rx="3" fill="#3b82f6"/>
-              <rect x="216" y="86" width="26" height="10" rx="3" fill="#3b82f6"/>
-              <!-- Top Light Blue Block -->
-              <rect x="130" y="50" width="100" height="40" rx="8" fill="#38bdf8"/>
-              <rect x="148" y="40" width="22" height="10" rx="3" fill="#7dd3fc"/>
-              <rect x="190" y="40" width="22" height="10" rx="3" fill="#7dd3fc"/>
+              <circle cx="66" cy="40" r="44" fill="#dbeafe" opacity="0.6"/>
+              <circle cx="300" cy="146" r="48" fill="#bae6fd" opacity="0.45"/>
+              <g filter="url(#shLego)">
+                <!-- Bottom Blue Brick -->
+                <rect x="94" y="98" width="172" height="44" rx="8" fill="#1d4ed8"/>
+                <rect x="94" y="98" width="172" height="14" rx="6" fill="#2563eb"/>
+                <rect x="114" y="88" width="26" height="10" rx="3" fill="#3b82f6"/>
+                <rect x="167" y="88" width="26" height="10" rx="3" fill="#3b82f6"/>
+                <rect x="220" y="88" width="26" height="10" rx="3" fill="#3b82f6"/>
+                <!-- Top Sky Brick -->
+                <rect x="128" y="50" width="104" height="40" rx="8" fill="#0284c7"/>
+                <rect x="128" y="50" width="104" height="12" rx="6" fill="#38bdf8"/>
+                <rect x="148" y="40" width="22" height="10" rx="3" fill="#7dd3fc"/>
+                <rect x="190" y="40" width="22" height="10" rx="3" fill="#7dd3fc"/>
+              </g>
+              <!-- Decorative Gear -->
+              <circle cx="282" cy="56" r="14" fill="none" stroke="#93c5fd" stroke-width="5" stroke-dasharray="6 4"/>
+              <circle cx="282" cy="56" r="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
             </svg>`;
         }
 
@@ -2526,15 +2548,21 @@
                 </linearGradient>
               </defs>
               <rect width="360" height="180" fill="url(#bg3d)"/>
-              <rect x="98" y="28" width="164" height="124" rx="12" fill="none" stroke="#1e3a8a" stroke-width="5"/>
-              <line x1="98" y1="62" x2="262" y2="62" stroke="#3b82f6" stroke-width="4"/>
-              <rect x="162" y="52" width="36" height="22" rx="5" fill="#1d4ed8"/>
-              <polygon points="174,74 186,74 180,88" fill="#60a5fa"/>
-              <!-- Printed Cube -->
-              <polygon points="180,96 208,110 180,124 152,110" fill="#93c5fd"/>
-              <polygon points="152,110 180,124 180,146 152,132" fill="#3b82f6"/>
-              <polygon points="208,110 180,124 180,146 208,132" fill="#1d4ed8"/>
-              <line x1="114" y1="148" x2="246" y2="148" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="62" cy="144" r="40" fill="#bfdbfe" opacity="0.4"/>
+              <!-- Printer Frame -->
+              <rect x="92" y="24" width="176" height="130" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="102" y="34" width="156" height="110" rx="8" fill="#f8fafc"/>
+              <line x1="102" y1="64" x2="258" y2="64" stroke="#3b82f6" stroke-width="4"/>
+              <!-- Extruder Head -->
+              <rect x="160" y="52" width="40" height="24" rx="6" fill="#1e3a8a"/>
+              <polygon points="174,76 186,76 180,90" fill="#38bdf8"/>
+              <circle cx="180" cy="91" r="3" fill="#fde047"/>
+              <!-- Printed Isometric Cube -->
+              <polygon points="180,98 208,112 180,126 152,112" fill="#93c5fd"/>
+              <polygon points="152,112 180,126 180,144 152,130" fill="#3b82f6"/>
+              <polygon points="208,112 180,126 180,144 208,130" fill="#1d4ed8"/>
+              <!-- Heated Bed -->
+              <rect x="118" y="142" width="124" height="6" rx="3" fill="#64748b"/>
             </svg>`;
         }
 
@@ -2548,14 +2576,20 @@
                 </linearGradient>
               </defs>
               <rect width="360" height="180" fill="url(#bgTinker)"/>
-              <!-- CAD Workplane Grid -->
-              <polygon points="70,136 180,104 290,136 180,164" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-              <!-- Isometric Shapes -->
-              <polygon points="135,66 165,80 135,94 105,80" fill="#bfdbfe"/>
-              <polygon points="105,80 135,94 135,126 105,112" fill="#60a5fa"/>
-              <polygon points="165,80 135,94 135,126 165,112" fill="#2563eb"/>
-              <circle cx="222" cy="86" r="24" fill="#38bdf8" opacity="0.9"/>
-              <ellipse cx="215" cy="78" rx="8" ry="5" fill="#e0f2fe" opacity="0.7"/>
+              <!-- CAD Workplane -->
+              <polygon points="62,136 180,100 298,136 180,166" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+              <line x1="121" y1="118" x2="239" y2="151" stroke="#dbeafe" stroke-width="1"/>
+              <line x1="239" y1="118" x2="121" y2="151" stroke="#dbeafe" stroke-width="1"/>
+              <!-- Isometric Cube -->
+              <polygon points="135,62 167,77 135,92 103,77" fill="#bfdbfe"/>
+              <polygon points="103,77 135,92 135,126 103,111" fill="#60a5fa"/>
+              <polygon points="167,77 135,92 135,126 167,111" fill="#2563eb"/>
+              <!-- 3D Sphere -->
+              <circle cx="224" cy="88" r="26" fill="#38bdf8"/>
+              <ellipse cx="215" cy="78" rx="9" ry="5" fill="#e0f2fe" opacity="0.8"/>
+              <!-- 3D Badge -->
+              <rect x="266" y="24" width="44" height="22" rx="11" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+              <text x="288" y="39" text-anchor="middle" fill="#1d4ed8" font-family="Segoe UI, sans-serif" font-size="10" font-weight="800">3D CAD</text>
             </svg>`;
         }
 
@@ -2567,15 +2601,24 @@
                   <stop offset="0%" stop-color="#f0fdfa"/>
                   <stop offset="100%" stop-color="#e0f2fe"/>
                 </linearGradient>
+                <filter id="shArd" x="-10%" y="-10%" width="120%" height="125%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0f766e" flood-opacity="0.16"/>
+                </filter>
               </defs>
               <rect width="360" height="180" fill="url(#bgArd)"/>
-              <path d="M40 90 H92 M268 90 H320 M180 20 V44 M180 136 V160" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
-              <rect x="92" y="44" width="176" height="92" rx="14" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
-              <rect x="134" y="68" width="54" height="44" rx="6" fill="#1e293b"/>
-              <circle cx="226" cy="76" r="8" fill="#38bdf8"/>
-              <circle cx="226" cy="104" r="8" fill="#fde047"/>
-              <rect x="106" y="56" width="14" height="24" rx="3" fill="#cbd5e1"/>
-              <rect x="106" y="100" width="14" height="24" rx="3" fill="#cbd5e1"/>
+              <path d="M36 90 H90 M270 90 H324 M180 18 V42 M180 138 V162" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+              <g filter="url(#shArd)">
+                <rect x="90" y="42" width="180" height="96" rx="14" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
+                <rect x="82" y="68" width="18" height="44" rx="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+                <rect x="134" y="68" width="56" height="44" rx="6" fill="#1e293b"/>
+                <line x1="142" y1="62" x2="142" y2="118" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="162" y1="62" x2="162" y2="118" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+                <line x1="182" y1="62" x2="182" y2="118" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+                <circle cx="228" cy="74" r="11" fill="#38bdf8" opacity="0.3"/>
+                <circle cx="228" cy="74" r="6" fill="#38bdf8"/>
+                <circle cx="228" cy="106" r="11" fill="#fde047" opacity="0.35"/>
+                <circle cx="228" cy="106" r="6" fill="#fde047"/>
+              </g>
             </svg>`;
         }
 
@@ -2587,18 +2630,25 @@
                 <stop offset="0%" stop-color="#eff6ff"/>
                 <stop offset="100%" stop-color="#dbeafe"/>
               </linearGradient>
+              <filter id="shRob" x="-10%" y="-10%" width="120%" height="125%">
+                <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#1e3a8a" flood-opacity="0.14"/>
+              </filter>
             </defs>
             <rect width="360" height="180" fill="url(#bgRob)"/>
             <circle cx="72" cy="44" r="40" fill="#bfdbfe" opacity="0.45"/>
             <circle cx="294" cy="140" r="46" fill="#bfdbfe" opacity="0.45"/>
-            <line x1="180" y1="28" x2="180" y2="44" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="180" cy="24" r="6" fill="#3b82f6"/>
-            <rect x="128" y="44" width="104" height="72" rx="22" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
-            <rect x="142" y="58" width="76" height="42" rx="14" fill="#0f172a"/>
-            <path d="M156 79 Q165 68 174 79" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
-            <path d="M186 79 Q195 68 204 79" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
-            <rect x="148" y="122" width="64" height="32" rx="12" fill="#1d4ed8"/>
-            <text x="180" y="143" text-anchor="middle" fill="#e0f2fe" font-family="Consolas, monospace" font-size="14" font-weight="800">&lt;/&gt;</text>
+            <g filter="url(#shRob)">
+              <line x1="180" y1="24" x2="180" y2="42" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="180" cy="20" r="6" fill="#3b82f6"/>
+              <rect x="116" y="64" width="12" height="28" rx="6" fill="#2563eb"/>
+              <rect x="232" y="64" width="12" height="28" rx="6" fill="#2563eb"/>
+              <rect x="126" y="42" width="108" height="74" rx="24" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+              <rect x="140" y="56" width="80" height="44" rx="15" fill="#0f172a"/>
+              <path d="M155 78 Q165 66 175 78" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M185 78 Q195 66 205 78" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <rect x="146" y="122" width="68" height="34" rx="12" fill="#1d4ed8"/>
+              <text x="180" y="144" text-anchor="middle" fill="#e0f2fe" font-family="Consolas, monospace" font-size="14" font-weight="800">&lt;/&gt;</text>
+            </g>
           </svg>`;
       }
 
