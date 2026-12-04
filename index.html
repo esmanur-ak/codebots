@@ -1279,62 +1279,36 @@
     <!-- YENİ EKLENEN İŞ BİRLİKLERİMİZ & REFERANSLARIMIZ ALANI -->
     <!-- ======================================================== -->
     <style>
-      .referans-bento {
-        display: grid;
-        grid-template-columns: 0.95fr 1.45fr;
-        gap: 20px;
-        align-items: start;
+      .referans-satir-listesi {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
         text-align: left;
         margin-top: 20px;
       }
 
-      .referans-sag-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-      }
-
-      .referans-kart-yeni {
+      .referans-satir-kart {
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 18px;
-        padding: 16px;
-        box-shadow: 0 10px 28px rgba(15, 37, 87, 0.04);
+        padding: 20px 26px;
+        box-shadow: 0 6px 20px rgba(15, 37, 87, 0.04);
         display: flex;
-        flex-direction: row;
-        align-items: stretch;
-        gap: 14px;
-        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        align-items: center;
+        gap: 24px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       }
 
-      .referans-kart-yeni:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 34px rgba(15, 37, 87, 0.08);
+      .referans-satir-kart:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(15, 37, 87, 0.08);
         border-color: #bfdbfe;
       }
 
-      .referans-kart-yeni.one-cikan {
-        flex-direction: column;
-        padding: 28px;
-        gap: 0;
-        justify-content: flex-start;
-        animation: bentoSwap 0.25s ease;
-      }
-
-      .referans-sag-grid .referans-kart-yeni {
-        cursor: pointer;
-      }
-
-      @keyframes bentoSwap {
-        from { opacity: 0.7; transform: scale(0.985); }
-        to { opacity: 1; transform: scale(1); }
-      }
-
-      .referans-gorsel-kutu {
-        width: 96px;
-        min-width: 96px;
-        height: 96px;
-        align-self: center;
+      .referans-satir-gorsel {
+        width: 82px;
+        min-width: 82px;
+        height: 82px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1345,39 +1319,28 @@
         box-sizing: border-box;
       }
 
-      .referans-kart-yeni.one-cikan .referans-gorsel-kutu {
-        width: 100%;
-        min-width: 0;
-        height: 210px;
-        margin-bottom: 20px;
-        padding: 20px;
-        background: linear-gradient(135deg, #f0f7ff 0%, #e0eeff 100%);
-        border-color: #dbeafe;
-      }
-
-      .referans-gorsel-kutu img {
+      .referans-satir-gorsel img {
         max-width: 100%;
         max-height: 100%;
         object-fit: contain;
         border-radius: 8px;
       }
 
-      .referans-govde {
+      .referans-satir-baslik-kutu {
+        flex: 0 0 260px;
         display: flex;
         flex-direction: column;
-        flex: 1;
-        min-width: 0;
+        align-items: flex-start;
+        gap: 8px;
       }
 
       .referans-etiket {
         display: inline-block;
-        align-self: flex-start;
-        font-size: 0.72rem;
+        font-size: 0.74rem;
         font-weight: 700;
-        padding: 4px 10px;
+        padding: 4px 11px;
         border-radius: 999px;
         letter-spacing: 0.3px;
-        margin-bottom: 8px;
       }
 
       .referans-etiket.mavi {
@@ -1386,89 +1349,56 @@
         border: 1px solid #dbeafe;
       }
 
+      .referans-etiket.yesil {
+        background: #ecfdf5;
+        color: #15803d;
+        border: 1px solid #bbf7d0;
+      }
+
       .referans-etiket.kehribar {
         background: #fef3c7;
         color: #b45309;
         border: 1px solid #fde68a;
       }
 
-      .referans-kart-yeni h3 {
+      .referans-satir-baslik-kutu h3 {
         color: #0f2557;
-        font-size: 1.02rem;
+        font-size: 1.08rem;
         font-weight: 800;
-        margin: 0 0 6px 0;
+        margin: 0;
         line-height: 1.3;
       }
 
-      .referans-kart-yeni.one-cikan h3 {
-        font-size: 1.38rem;
-        margin-bottom: 12px;
-      }
-
-      .referans-kart-yeni p {
+      .referans-satir-aciklama {
+        flex: 1;
         color: #475569;
-        font-size: 0.84rem;
-        line-height: 1.5;
+        font-size: 0.92rem;
+        line-height: 1.65;
         margin: 0;
         text-align: left;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
       }
 
-      .referans-kart-yeni.one-cikan p {
-        font-size: 0.96rem;
-        line-height: 1.72;
-        display: block;
-        -webkit-line-clamp: unset;
-        overflow: visible;
-      }
+      @media (max-width: 768px) {
+        .referans-satir-kart {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+          padding: 18px;
+        }
 
-      .referans-ok {
-        margin-top: auto;
-        padding-top: 10px;
-        display: flex;
-        justify-content: flex-end;
-      }
+        .referans-satir-baslik-kutu {
+          flex: none;
+          width: 100%;
+        }
 
-      .referans-ok span {
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        background: #eff6ff;
-        border: 1px solid #dbeafe;
-        color: #0056b3;
-        font-weight: 800;
-        font-size: 0.95rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        transition: background-color 0.2s ease, color 0.2s ease;
-      }
-
-      .referans-sag-grid .referans-kart-yeni:hover .referans-ok span {
-        background: #0056b3;
-        color: #ffffff;
-      }
-
-      @media (max-width: 1024px) {
-        .referans-bento {
-          grid-template-columns: 1fr;
+        .referans-satir-gorsel {
+          width: 72px;
+          min-width: 72px;
+          height: 72px;
         }
       }
 
-      @media (max-width: 680px) {
-        .referans-sag-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .referans-gorsel-kutu {
-          width: 92px;
-          min-width: 92px;
-          height: 92px;
-        }
-
+      @media (max-width: 600px) {
         #is-birlikleri-baslik {
           font-size: 0.85rem !important;
           padding: 8px 16px !important;
@@ -1892,86 +1822,44 @@
 
           const liste = document.getElementById("referans-listesi");
           liste.innerHTML = "";
-          liste.className = "referans-bento";
+          liste.className = "referans-satir-listesi";
           liste.removeAttribute("style");
 
-          const oneCikanIndex = referanslar.findIndex(
-            (r) =>
-              (r.kategori && r.kategori.toLowerCase().includes("üniversite")) ||
-              (r.kurum_adi && r.kurum_adi.toLowerCase().includes("beüsem")),
-          );
-          let seciliIndex = oneCikanIndex !== -1 ? oneCikanIndex : 0;
+          const etiketSiniflari = ["mavi", "yesil", "kehribar"];
 
-          function kartOlustur(ref, oneCikanMi, index, orijinalIndex) {
+          referanslar.forEach((ref, i) => {
             const kart = document.createElement("div");
-            kart.className = "referans-kart-yeni" + (oneCikanMi ? " one-cikan" : "");
+            kart.className = "referans-satir-kart";
 
             const gorselKutu = document.createElement("div");
-            gorselKutu.className = "referans-gorsel-kutu";
+            gorselKutu.className = "referans-satir-gorsel";
             const img = document.createElement("img");
             img.src = ref.gorsel || "";
             img.alt = ref.baslik || ref.kurum_adi || "İş Birliği Kurumu";
             gorselKutu.appendChild(img);
 
-            const govde = document.createElement("div");
-            govde.className = "referans-govde";
+            const baslikKutu = document.createElement("div");
+            baslikKutu.className = "referans-satir-baslik-kutu";
 
             const etiket = document.createElement("span");
-            const etiketSinifi = oneCikanMi || index % 2 === 0 ? "mavi" : "kehribar";
-            etiket.className = "referans-etiket " + etiketSinifi;
+            etiket.className = "referans-etiket " + etiketSiniflari[i % etiketSiniflari.length];
             etiket.textContent = ref.kategori || ref.kurum_adi || "";
 
             const baslik = document.createElement("h3");
             baslik.textContent = ref.baslik || ref.kurum_adi || "";
 
+            baslikKutu.appendChild(etiket);
+            baslikKutu.appendChild(baslik);
+
             const aciklama = document.createElement("p");
+            aciklama.className = "referans-satir-aciklama";
             aciklama.textContent = ref.aciklama || "";
 
-            govde.appendChild(etiket);
-            govde.appendChild(baslik);
-            govde.appendChild(aciklama);
-
-            if (!oneCikanMi) {
-              const okKutu = document.createElement("div");
-              okKutu.className = "referans-ok";
-              const ok = document.createElement("span");
-              ok.textContent = "→";
-              okKutu.appendChild(ok);
-              govde.appendChild(okKutu);
-            }
-
             kart.appendChild(gorselKutu);
-            kart.appendChild(govde);
-
-            if (!oneCikanMi) {
-              kart.addEventListener("click", () => {
-                seciliIndex = orijinalIndex;
-                renderBento();
-              });
-            }
-
-            return kart;
-          }
-
-          function renderBento() {
-            liste.innerHTML = "";
-            const oneCikan = referanslar[seciliIndex];
-            if (oneCikan) {
-              liste.appendChild(kartOlustur(oneCikan, true, 0, seciliIndex));
-            }
-
-            const sagGrid = document.createElement("div");
-            sagGrid.className = "referans-sag-grid";
-            let sagSayac = 0;
-            referanslar.forEach((ref, idx) => {
-              if (idx !== seciliIndex) {
-                sagGrid.appendChild(kartOlustur(ref, false, sagSayac++, idx));
-              }
-            });
-            liste.appendChild(sagGrid);
-          }
-
-          renderBento();
+            kart.appendChild(baslikKutu);
+            kart.appendChild(aciklama);
+            liste.appendChild(kart);
+          });
         } catch (error) {
           console.error("Referanslar yüklenirken hata oluştu:", error);
         }
