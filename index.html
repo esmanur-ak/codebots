@@ -131,11 +131,13 @@
         transition: width 0.25s ease;
       }
 
-      .nav-links a:hover {
+      .nav-links a:hover,
+      .nav-links a.aktif {
         color: #0056b3;
       }
 
-      .nav-links a:hover::after {
+      .nav-links a:hover::after,
+      .nav-links a.aktif::after {
         width: 100%;
       }
 
@@ -2456,13 +2458,22 @@
           navLinksContainer.classList.toggle("active");
         });
 
-        // Bir menü linkine tıklanınca menüyü otomatik kapat
+        // Bir menü linkine tıklanınca aktif mavi durumu koru ve mobil menüyü kapat
         const menuLinkleri = navLinksContainer.querySelectorAll("a");
         menuLinkleri.forEach((link) => {
           link.addEventListener("click", () => {
+            menuLinkleri.forEach((l) => l.classList.remove("aktif"));
+            link.classList.add("aktif");
             navLinksContainer.classList.remove("active");
           });
         });
+
+        const logoLink = document.querySelector('.navbar a[href="#"]');
+        if (logoLink) {
+          logoLink.addEventListener("click", () => {
+            menuLinkleri.forEach((l) => l.classList.remove("aktif"));
+          });
+        }
 
         // Menü dışına tıklanınca veya dokunulunca menüyü kapat
         const menuDisiKapat = (e) => {
