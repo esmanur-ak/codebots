@@ -1305,6 +1305,10 @@
         border-color: #bfdbfe;
       }
 
+      .referans-satir-ust {
+        display: contents;
+      }
+
       .referans-satir-gorsel {
         width: 82px;
         min-width: 82px;
@@ -1386,15 +1390,24 @@
           padding: 18px;
         }
 
-        .referans-satir-baslik-kutu {
-          flex: none;
+        .referans-satir-ust {
+          display: flex;
+          align-items: center;
+          gap: 14px;
           width: 100%;
+          padding-bottom: 12px;
+          border-bottom: 1px solid #f1f5f9;
+        }
+
+        .referans-satir-baslik-kutu {
+          flex: 1;
+          min-width: 0;
         }
 
         .referans-satir-gorsel {
-          width: 72px;
-          min-width: 72px;
-          height: 72px;
+          width: 76px;
+          min-width: 76px;
+          height: 76px;
         }
       }
 
@@ -1548,12 +1561,16 @@
             baslikKutu.appendChild(etiket);
             baslikKutu.appendChild(baslik);
 
+            const ustKutu = document.createElement("div");
+            ustKutu.className = "referans-satir-ust";
+            ustKutu.appendChild(gorselKutu);
+            ustKutu.appendChild(baslikKutu);
+
             const aciklama = document.createElement("p");
             aciklama.className = "referans-satir-aciklama";
             aciklama.textContent = ref.aciklama || "";
 
-            kart.appendChild(gorselKutu);
-            kart.appendChild(baslikKutu);
+            kart.appendChild(ustKutu);
             kart.appendChild(aciklama);
             liste.appendChild(kart);
           });
