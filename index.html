@@ -1278,11 +1278,10 @@
     <!-- ======================================================== -->
     <!-- YENİ EKLENEN İŞ BİRLİKLERİMİZ & REFERANSLARIMIZ ALANI -->
     <!-- ======================================================== -->
-    <style>
       .referans-bento {
         display: grid;
-        grid-template-columns: 1.05fr 1.35fr;
-        gap: 24px;
+        grid-template-columns: 0.95fr 1.45fr;
+        gap: 22px;
         align-items: stretch;
         text-align: left;
         margin-top: 20px;
@@ -1291,17 +1290,19 @@
       .referans-sag-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
+        gap: 18px;
       }
 
       .referans-kart-yeni {
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 20px;
-        padding: 24px;
+        padding: 18px;
         box-shadow: 0 10px 28px rgba(15, 37, 87, 0.04);
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 16px;
         transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       }
 
@@ -1312,7 +1313,9 @@
       }
 
       .referans-kart-yeni.one-cikan {
-        padding: 32px 28px;
+        flex-direction: column;
+        padding: 28px;
+        gap: 0;
         justify-content: flex-start;
         animation: bentoSwap 0.25s ease;
       }
@@ -1327,23 +1330,28 @@
       }
 
       .referans-gorsel-kutu {
-        width: 100%;
-        height: 120px;
+        width: 112px;
+        min-width: 112px;
+        height: 112px;
+        align-self: center;
         display: flex;
         align-items: center;
         justify-content: center;
         background: #f8fafc;
         border: 1px solid #eef2f7;
         border-radius: 14px;
-        padding: 12px;
-        margin-bottom: 16px;
+        padding: 8px;
         box-sizing: border-box;
       }
 
       .referans-kart-yeni.one-cikan .referans-gorsel-kutu {
-        height: 200px;
-        margin-bottom: 22px;
-        padding: 18px;
+        width: 100%;
+        min-width: 0;
+        height: 210px;
+        margin-bottom: 20px;
+        padding: 20px;
+        background: linear-gradient(135deg, #f0f7ff 0%, #e0eeff 100%);
+        border-color: #dbeafe;
       }
 
       .referans-gorsel-kutu img {
@@ -1353,15 +1361,22 @@
         border-radius: 8px;
       }
 
+      .referans-govde {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+      }
+
       .referans-etiket {
         display: inline-block;
         align-self: flex-start;
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         font-weight: 700;
-        padding: 5px 12px;
-        border-radius: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
         letter-spacing: 0.3px;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
       }
 
       .referans-etiket.mavi {
@@ -1378,21 +1393,21 @@
 
       .referans-kart-yeni h3 {
         color: #0f2557;
-        font-size: 1.1rem;
+        font-size: 1.02rem;
         font-weight: 800;
-        margin: 0 0 8px 0;
+        margin: 0 0 6px 0;
         line-height: 1.3;
       }
 
       .referans-kart-yeni.one-cikan h3 {
-        font-size: 1.4rem;
+        font-size: 1.38rem;
         margin-bottom: 12px;
       }
 
       .referans-kart-yeni p {
         color: #475569;
-        font-size: 0.88rem;
-        line-height: 1.6;
+        font-size: 0.84rem;
+        line-height: 1.55;
         margin: 0;
         text-align: left;
       }
@@ -1402,15 +1417,48 @@
         line-height: 1.72;
       }
 
-      @media (max-width: 960px) {
+      .referans-ok {
+        margin-top: auto;
+        padding-top: 10px;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .referans-ok span {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        color: #0056b3;
+        font-weight: 800;
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .referans-sag-grid .referans-kart-yeni:hover .referans-ok span {
+        background: #0056b3;
+        color: #ffffff;
+      }
+
+      @media (max-width: 1024px) {
         .referans-bento {
           grid-template-columns: 1fr;
         }
       }
 
-      @media (max-width: 600px) {
+      @media (max-width: 680px) {
         .referans-sag-grid {
           grid-template-columns: 1fr;
+        }
+
+        .referans-gorsel-kutu {
+          width: 92px;
+          min-width: 92px;
+          height: 92px;
         }
 
         #is-birlikleri-baslik {
@@ -1857,6 +1905,9 @@
             img.alt = ref.baslik || ref.kurum_adi || "İş Birliği Kurumu";
             gorselKutu.appendChild(img);
 
+            const govde = document.createElement("div");
+            govde.className = "referans-govde";
+
             const etiket = document.createElement("span");
             const etiketSinifi = oneCikanMi || index % 2 === 0 ? "mavi" : "kehribar";
             etiket.className = "referans-etiket " + etiketSinifi;
@@ -1868,10 +1919,21 @@
             const aciklama = document.createElement("p");
             aciklama.textContent = ref.aciklama || "";
 
+            govde.appendChild(etiket);
+            govde.appendChild(baslik);
+            govde.appendChild(aciklama);
+
+            if (!oneCikanMi) {
+              const okKutu = document.createElement("div");
+              okKutu.className = "referans-ok";
+              const ok = document.createElement("span");
+              ok.textContent = "→";
+              okKutu.appendChild(ok);
+              govde.appendChild(okKutu);
+            }
+
             kart.appendChild(gorselKutu);
-            kart.appendChild(etiket);
-            kart.appendChild(baslik);
-            kart.appendChild(aciklama);
+            kart.appendChild(govde);
 
             if (!oneCikanMi) {
               kart.addEventListener("click", () => {
