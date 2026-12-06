@@ -144,6 +144,27 @@
       width: 100%;
     }
 
+    .nav-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #1d6ef2 0%, #0056b3 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 22px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 86, 179, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 86, 179, 0.34);
+    }
+
     .btn-giriş {
       background-color: #0056b3;
       color: white;
@@ -197,7 +218,7 @@
       z-index: 1;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 52px 5% 36px 5%;
+      padding: 26px 5% 36px 5%;
       display: grid;
       grid-template-columns: 1.12fr 0.88fr;
       align-items: center;
@@ -853,6 +874,10 @@
         margin-right: 0;
       }
 
+      .nav-cta-btn {
+        display: none !important;
+      }
+
       /* Linkleri mobilde başlangıçta gizle ve dikey kutu yap */
       .nav-links {
         display: none !important;
@@ -985,6 +1010,16 @@
       <a href="#sertifikalar">Sertifikalar</a>
       <a href="#iletisim">İletişim</a>
     </div>
+
+    <a
+      href="https://wa.me/905531614714?text=Merhaba,%20CodeBots%20Bilişim%20Akademi%20Eğitimleri%20hakkında%20bilgi%20alabilir%20miyim?!"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="nav-cta-btn"
+    >
+      <span>Bize Ulaşın</span>
+      <span aria-hidden="true">→</span>
+    </a>
   </nav>
 
   <!-- GİRİŞ EKRANI (WELCOME HERO) -->
