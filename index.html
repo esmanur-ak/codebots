@@ -117,10 +117,9 @@
 
     .nav-links a {
       position: relative;
-      color: #1e293b;
+      color: #475569;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 1.02rem;
+      font-weight: 600;
       padding-bottom: 4px;
       white-space: nowrap;
       transition: color 0.2s;
@@ -433,14 +432,20 @@
     .welcome-strip-item {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 14px;
-      padding: 6px 12px;
-      border-right: 1px solid #e2e8f0;
+      padding: 14px 18px;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(15, 37, 87, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .welcome-strip-item:last-child {
-      border-right: none;
+    .welcome-strip-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 37, 87, 0.08);
+      border-color: #93c5fd;
     }
 
     .welcome-strip-icon {
