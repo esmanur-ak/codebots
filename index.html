@@ -1894,106 +1894,69 @@
       <div style="
             flex: 1;
             min-width: 300px;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid #334155;
-            padding: 30px;
-            border-radius: 166px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            padding: 26px;
             border-radius: 16px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
           ">
-        <form id="iletisimFormu" onsubmit="mesajGonder(event)" style="display: flex; flex-direction: column; gap: 20px">
-          <div style="display: flex; flex-wrap: wrap; margin: 0 -10px">
-            <div style="
-                  flex: 1;
-                  min-width: 200px;
-                  padding: 0 10px;
-                  margin-bottom: 20px;
-                ">
-              <label style="
-                    display: block;
-                    font-size: 0.85rem;
-                    color: #94a3b8;
-                    margin-bottom: 8px;
-                  ">Ad Soyad</label>
-              <input type="text" id="ad_soyad" required style="
-                    width: 100%;
-                    background: #0f172a;
-                    border: 1px solid #334155;
-                    padding: 12px;
-                    border-radius: 8px;
-                    color: white;
-                    outline: none;
-                    box-sizing: border-box;
-                  " />
-            </div>
-            <div style="
-                  flex: 1;
-                  min-width: 200px;
-                  padding: 0 10px;
-                  margin-bottom: 20px;
-                ">
-              <label style="
-                    display: block;
-                    font-size: 0.85rem;
-                    color: #94a3b8;
-                    margin-bottom: 8px;
-                  ">E-posta</label>
-              <input type="email" id="e_posta" required style="
-                    width: 100%;
-                    background: #0f172a;
-                    border: 1px solid #334155;
-                    padding: 12px;
-                    border-radius: 8px;
-                    color: white;
-                    outline: none;
-                    box-sizing: border-box;
-                  " />
-            </div>
-          </div>
+        <form id="iletisimFormu" onsubmit="mesajGonder(event)" style="display: flex; flex-direction: column; gap: 14px">
+          <input type="text" id="ad_soyad" placeholder="Ad Soyad" required style="
+                width: 100%;
+                background: rgba(30, 41, 59, 0.7);
+                border: 1px solid rgba(148, 163, 184, 0.25);
+                padding: 13px 15px;
+                border-radius: 10px;
+                color: white;
+                outline: none;
+                box-sizing: border-box;
+                font-size: 0.95rem;
+              " />
 
-          <div>
-            <label style="
-                  display: block;
-                  font-size: 0.85rem;
-                  color: #94a3b8;
-                  margin-bottom: 8px;
-                ">Konu</label>
-            <input type="text" id="konu" required style="
-                  width: 100%;
-                  background: #0f172a;
-                  border: 1px solid #334155;
-                  padding: 12px;
-                  border-radius: 8px;
-                  color: white;
-                  outline: none;
-                " />
-          </div>
+          <input type="email" id="e_posta" placeholder="E-posta" required style="
+                width: 100%;
+                background: rgba(30, 41, 59, 0.7);
+                border: 1px solid rgba(148, 163, 184, 0.25);
+                padding: 13px 15px;
+                border-radius: 10px;
+                color: white;
+                outline: none;
+                box-sizing: border-box;
+                font-size: 0.95rem;
+              " />
 
-          <div>
-            <label style="
-                  display: block;
-                  font-size: 0.85rem;
-                  color: #94a3b8;
-                  margin-bottom: 8px;
-                ">Mesajınız</label>
-            <textarea id="mesaj" rows="4" required style="
-                  width: 100%;
-                  background: #0f172a;
-                  border: 1px solid #334155;
-                  padding: 12px;
-                  border-radius: 8px;
-                  color: white;
-                  outline: none;
-                  resize: none;
-                "></textarea>
-          </div>
+          <input type="text" id="konu" placeholder="Konu" required style="
+                width: 100%;
+                background: rgba(30, 41, 59, 0.7);
+                border: 1px solid rgba(148, 163, 184, 0.25);
+                padding: 13px 15px;
+                border-radius: 10px;
+                color: white;
+                outline: none;
+                box-sizing: border-box;
+                font-size: 0.95rem;
+              " />
+
+          <textarea id="mesaj" rows="4" placeholder="Mesajınız" required style="
+                width: 100%;
+                background: rgba(30, 41, 59, 0.7);
+                border: 1px solid rgba(148, 163, 184, 0.25);
+                padding: 13px 15px;
+                border-radius: 10px;
+                color: white;
+                outline: none;
+                resize: none;
+                box-sizing: border-box;
+                font-size: 0.95rem;
+              "></textarea>
 
           <button type="submit" style="
-                background: #38bdf8;
+                background: #60c5ff;
                 color: #0f172a;
                 border: none;
                 padding: 14px;
-                border-radius: 8px;
-                font-weight: bold;
+                border-radius: 10px;
+                font-weight: 700;
                 cursor: pointer;
                 display: flex;
                 align-items: center;
@@ -2001,7 +1964,7 @@
                 gap: 8px;
                 font-size: 1rem;
               ">
-            Mesajı gönder ➔
+            Mesajı gönder
           </button>
         </form>
       </div>
