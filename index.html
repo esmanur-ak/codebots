@@ -1629,151 +1629,190 @@
   <!-- ======================================================== -->
   <!-- TAM İSTEĞİNE GÖRE DÜZENLENMİŞ BAŞARI BELGESİ ALANI       -->
   <!-- ======================================================== -->
-  <div id="sertifikalar" style="
-        display: block;
-        clear: both;
-        width: 100%;
-        background: transparent;
-        color: #0f172a;
-        padding: 60px 5%;
-        box-sizing: border-box;
-        font-family: &quot;Segoe UI&quot;, Arial, sans-serif;
-        scroll-margin-top: 80px;
-        margin-top: 20px;
-      ">
-    <div style="
-          max-width: 1200px;
-          margin: 0 auto;
-          display: flex;
-          flex-wrap: wrap;
-          gap: 60px;
-          align-items: center;
-        ">
-      <div style="flex: 1.2; min-width: 320px; text-align: left">
-        <span style="
-              color: #0056b3;
-              font-size: 1.3rem;
-              font-weight: 700;
-              letter-spacing: 0.5px;
-              display: inline-block;
-              margin-bottom: 10px;
-            ">Geleceğin Mühendisleri İçin;</span>
-        <h2 style="
-              font-size: 2.6rem;
-              color: #0f172a;
-              margin: 0 0 25px 0;
-              font-weight: 800;
-              line-height: 1.2;
-              letter-spacing: -0.5px;
-            ">
-          CodeBots Başarı Belgesi 🏅
-        </h2>
+  <style>
+    .sertifika-bolum {
+      width: 100%;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff5ff 100%);
+      padding: 60px 5%;
+      box-sizing: border-box;
+      scroll-margin-top: 80px;
+    }
 
-        <p style="
-              color: #475569;
-              font-size: 1.1rem;
-              line-height: 1.7;
-              margin-bottom: 20px;
-              text-align: justify;
-            ">
+    .sertifika-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .sertifika-ana-kart {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 32px 30px;
+      box-shadow: 0 10px 30px rgba(15, 37, 87, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+    }
+
+    .sertifika-ana-kart::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #0056b3, #3b82f6);
+    }
+
+    .sertifika-ana-kart p {
+      color: #475569;
+      font-size: 0.98rem;
+      line-height: 1.78;
+      margin: 0 0 18px 0;
+      text-align: left;
+    }
+
+    .sertifika-ana-kart p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sertifika-ozellik-liste {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: space-between;
+    }
+
+    .sertifika-ozellik-kart {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 20px rgba(15, 37, 87, 0.04);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sertifika-ozellik-kart:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(15, 37, 87, 0.08);
+      border-color: #bfdbfe;
+    }
+
+    .sertifika-ozellik-ikon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .sertifika-ozellik-kart h4 {
+      margin: 0 0 5px 0;
+      color: #0f2557;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .sertifika-ozellik-kart p {
+      margin: 0;
+      color: #475569;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .sertifika-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sertifika-ana-kart {
+        padding: 24px 22px;
+      }
+    }
+  </style>
+
+  <div id="sertifikalar" class="sertifika-bolum">
+    <div class="hakkimizda-ust">
+      <span class="hakkimizda-etiket">Sertifikalar</span>
+      <h2 class="hakkimizda-baslik">CodeBots Başarı Belgesi 🏅</h2>
+      <p class="hakkimizda-alt">
+        Geleceğin mühendisleri için mezuniyet ve dijital dünyadaki ilk resmi başarı nişanesi
+      </p>
+    </div>
+
+    <div class="sertifika-grid">
+      <div class="sertifika-ana-kart">
+        <div class="kart-ust">
+          <div class="kart-ikon" aria-hidden="true">🏅</div>
+          <div>
+            <span class="kart-alt-etiket">Geleceğin Mühendisleri İçin</span>
+            <h2>Uluslararası Standartlarda Vizyon</h2>
+          </div>
+        </div>
+        <p>
           CodeBots Bilişim Akademi'den mezun olan öğrencilerimiz, sadece bir
           kursu bitirmiş olmazlar; uluslararası standartlarda bir mühendislik
-          vizyonu kazanırlar. Eğitim programlarimizi başariyla tamamlayan
-          minik yazilimcilarimiza takdim ettiğimiz
+          vizyonu kazanırlar. Eğitim programlarımızı başarıyla tamamlayan
+          minik yazılımcılarımıza takdim ettiğimiz
           <strong>Başarı Sertifikaları</strong>, onların dijital dünyadaki ilk
-          resmi başari nişanesidir.
+          resmi başarı nişanesidir.
         </p>
-        <p style="
-              color: #64748b;
-              font-size: 1.05rem;
-              line-height: 1.7;
-              margin: 0;
-              text-align: justify;
-            ">
-          Bu sertifikalar; çocuklarin analitik düşünme, problem çözme ve
+        <p>
+          Bu sertifikalar; çocukların analitik düşünme, problem çözme ve
           algoritma kurma yetkinliklerini belgeleyerek ilerideki akademik
-          yolculuklarinda onlara her zaman kapi açacak prestijli bir referans
+          yolculuklarında onlara her zaman kapı açacak prestijli bir referans
           sunar.
         </p>
       </div>
 
-      <div style="
-            flex: 0.8;
-            min-width: 320px;
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-          ">
-        <div style="
-              border-left: 4px solid #0056b3;
-              padding-left: 20px;
-              text-align: left;
-            ">
-          <h4 style="
-                margin: 0 0 6px 0;
-                color: #0f172a;
-                font-size: 1.2rem;
-                font-weight: 700;
-              ">
-            Akademik Referans
-          </h4>
-          <p style="
-                margin: 0;
-                color: #64748b;
-                font-size: 0.95rem;
-                line-height: 1.5;
-              ">
-            Okul projelerinde, bilim şenliklerinde ve gelecekteki eğitim
-            başvurularında fark yaratır.
-          </p>
+      <div class="sertifika-ozellik-liste">
+        <div class="sertifika-ozellik-kart">
+          <div class="sertifika-ozellik-ikon" aria-hidden="true">🎓</div>
+          <div>
+            <h4>Akademik Referans</h4>
+            <p>
+              Okul projelerinde, bilim şenliklerinde ve gelecekteki eğitim
+              başvurularında fark yaratır.
+            </p>
+          </div>
         </div>
 
-        <div style="
-              border-left: 4px solid #10b981;
-              padding-left: 20px;
-              text-align: left;
-            ">
-          <h4 style="
-                margin: 0 0 6px 0;
-                color: #0f172a;
-                font-size: 1.2rem;
-                font-weight: 700;
-              ">
-            Somut Portfolyo Kanıtı
-          </h4>
-          <p style="
-                margin: 0;
-                color: #64748b;
-                font-size: 0.95rem;
-                line-height: 1.5;
-              ">
-            Geliştirilen robotik projelerin ve kodlanan algoritmaların
-            başarılarını resmileştirir.
-          </p>
+        <div class="sertifika-ozellik-kart">
+          <div class="sertifika-ozellik-ikon" aria-hidden="true">💼</div>
+          <div>
+            <h4>Somut Portfolyo Kanıtı</h4>
+            <p>
+              Geliştirilen robotik projelerin ve kodlanan algoritmaların
+              başarılarını resmileştirir.
+            </p>
+          </div>
         </div>
 
-        <div style="
-              border-left: 4px solid #8b5cf6;
-              padding-left: 20px;
-              text-align: left;
-            ">
-          <h4 style="
-                margin: 0 0 6px 0;
-                color: #0f172a;
-                font-size: 1.2rem;
-                font-weight: 700;
-              ">
-            Yüksek Özgüven ve Motivasyon
-          </h4>
-          <p style="
-                margin: 0;
-                color: #64748b;
-                font-size: 0.95rem;
-                line-height: 1.5;
-              ">
-            Üreten çocukların başarma duygusunu tadarak teknolojiye
-            kararlılıkla devam etmesini sağlar.
-          </p>
+        <div class="sertifika-ozellik-kart">
+          <div class="sertifika-ozellik-ikon" aria-hidden="true">🌟</div>
+          <div>
+            <h4>Yüksek Özgüven ve Motivasyon</h4>
+            <p>
+              Üreten çocukların başarma duygusunu tadarak teknolojiye
+              kararlılıkla devam etmesini sağlar.
+            </p>
+          </div>
         </div>
       </div>
     </div>
