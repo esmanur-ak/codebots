@@ -871,6 +871,83 @@
       margin: 0;
     }
 
+    .kurs-bilgi-btn {
+      margin-top: auto;
+      padding: 10px 16px;
+      width: 100%;
+      background: #eff6ff;
+      color: #0056b3;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kurs-bilgi-btn:hover {
+      background: #0056b3;
+      color: #ffffff;
+      border-color: #0056b3;
+    }
+
+    .kurs-modal-arkaplan {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .kurs-modal-arkaplan.acik {
+      display: flex;
+    }
+
+    .kurs-modal-kart {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
+      border: 1px solid #e2e8f0;
+      position: relative;
+      animation: modalAcil 0.2s ease;
+    }
+
+    @keyframes modalAcil {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .kurs-modal-kapat {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
     /* --- MOBİL UYUMLULUK KODLARI --- */
     /* Mobilde linklerin açılıp kapanmasını sağlayan yardımcı sınıf */
     .nav-links.active {
@@ -1314,6 +1391,21 @@
       </p>
     </div>
     <div id="kurs-listesi" class="kurs-grid"></div>
+  </div>
+
+  <div id="kurs-modal" class="kurs-modal-arkaplan" role="dialog" aria-modal="true" aria-labelledby="kurs-modal-baslik">
+    <div class="kurs-modal-kart">
+      <button type="button" id="kurs-modal-kapat" class="kurs-modal-kapat" aria-label="Kapat">✕</button>
+      <div id="kurs-modal-gorsel" class="kurs-gorsel"></div>
+      <div style="padding: 24px 26px 26px 26px; text-align: left;">
+        <span id="kurs-modal-yas" class="kurs-yas" style="margin-bottom: 10px;"></span>
+        <h3 id="kurs-modal-baslik" style="margin: 0 0 12px 0; color: #0f2557; font-size: 1.35rem; font-weight: 800;"></h3>
+        <p id="kurs-modal-aciklama" style="margin: 0 0 22px 0; color: #475569; font-size: 0.96rem; line-height: 1.65;"></p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a id="kurs-modal-wp" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1; min-width: 180px; text-align: center; background: linear-gradient(135deg, #1d6ef2 0%, #0056b3 100%); color: #ffffff; text-decoration: none; font-weight: 700; padding: 12px 18px; border-radius: 10px; font-size: 0.95rem;">WhatsApp ile Bilgi Al →</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div style="
@@ -2317,16 +2409,44 @@
             ? `<img src="${kurs.resim}" alt="${kurs.kurs_adi}" style="width:100%;height:100%;object-fit:cover;">`
             : kursGorseliGetir(kurs.kurs_adi);
 
-          listeDiv.innerHTML += `
-                        <div class="kurs-kart">
-                            <div class="kurs-gorsel">${gorselIcerik}</div>
-                            <div class="kurs-icerik">
-                                <h3 class="kurs-baslik">🚀 ${kurs.kurs_adi}</h3>
-                                <span class="kurs-yas">${kurs.yas_grubu}</span>
-                                <p class="kurs-aciklama">${kurs.aciklama}</p>
-                            </div>
-                        </div>
-                    `;
+          const kart = document.createElement("div");
+          kart.className = "kurs-kart";
+
+          const gorselDiv = document.createElement("div");
+          gorselDiv.className = "kurs-gorsel";
+          gorselDiv.innerHTML = gorselIcerik;
+
+          const icerikDiv = document.createElement("div");
+          icerikDiv.className = "kurs-icerik";
+
+          const baslik = document.createElement("h3");
+          baslik.className = "kurs-baslik";
+          baslik.textContent = "🚀 " + kurs.kurs_adi;
+
+          const yas = document.createElement("span");
+          yas.className = "kurs-yas";
+          yas.textContent = kurs.yas_grubu;
+
+          const aciklama = document.createElement("p");
+          aciklama.className = "kurs-aciklama";
+          aciklama.textContent = kurs.aciklama;
+
+          const buton = document.createElement("button");
+          buton.type = "button";
+          buton.className = "kurs-bilgi-btn";
+          buton.textContent = "Daha Fazla Bilgi →";
+          buton.addEventListener("click", (e) => {
+            e.stopPropagation();
+            kursModalAc(kurs, gorselIcerik);
+          });
+
+          icerikDiv.appendChild(baslik);
+          icerikDiv.appendChild(yas);
+          icerikDiv.appendChild(aciklama);
+          icerikDiv.appendChild(buton);
+          kart.appendChild(gorselDiv);
+          kart.appendChild(icerikDiv);
+          listeDiv.appendChild(kart);
         });
       } catch (error) {
         console.error("Kurslar çekilirken hata oluştu:", error);
@@ -2334,6 +2454,30 @@
           "<p>Kurslar şu an yüklenemedi.</p>";
       }
     }
+
+    function kursModalAc(kurs, gorselIcerik) {
+      const modal = document.getElementById("kurs-modal");
+      document.getElementById("kurs-modal-gorsel").innerHTML = gorselIcerik;
+      document.getElementById("kurs-modal-yas").textContent = kurs.yas_grubu || "4-15 Yaş";
+      document.getElementById("kurs-modal-baslik").textContent = kurs.kurs_adi || "";
+      document.getElementById("kurs-modal-aciklama").textContent = kurs.aciklama || "";
+      const wpMesaj = encodeURIComponent(`Merhaba, "${kurs.kurs_adi}" kursu hakkında detaylı bilgi almak istiyorum.`);
+      document.getElementById("kurs-modal-wp").href = `https://wa.me/905531614714?text=${wpMesaj}`;
+      modal.classList.add("acik");
+    }
+
+    (function kursModalDinleyicileri() {
+      const modal = document.getElementById("kurs-modal");
+      const kapatBtn = document.getElementById("kurs-modal-kapat");
+      if (!modal || !kapatBtn) return;
+      kapatBtn.addEventListener("click", () => modal.classList.remove("acik"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("acik");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") modal.classList.remove("acik");
+      });
+    })();
 
     cursorGetir();
   </script>
